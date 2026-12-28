@@ -71,6 +71,8 @@ document.addEventListener('click',async e=>{let b=e.target.closest('button');if(
     return a.map(x=>'<div class="body-history-row"><div class="meta"><b>'+nfmt(x.weight)+' кг</b><br><small>'+dmy(x.date)+(x.note?' · '+esc(x.note):'')+'</small></div><div class="actions"><button class="secondary" data-act="bodyEdit" data-i="'+x._i+'">✎</button><button class="secondary" data-act="bodyDelete" data-i="'+x._i+'">×</button></div></div>').join('');
   }
   function renderBody(){
+    if(!s.bodyProfile)s.bodyProfile={height:183,goal:'Набор мышечной массы',createdAt:today()};
+    if(!Array.isArray(s.bodyMeasurements))s.bodyMeasurements=[{date:today(),weight:73,note:'Стартовое измерение'}];
     const last=latest(),start=first(),delta=last&&start?Number(last.weight)-Number(start.weight):0,profile=s.bodyProfile;
     const bmi=last&&profile.height?Number(last.weight)/Math.pow(Number(profile.height)/100,2):0;
     $('view').innerHTML='<div class="dash-date">ЛИЧНЫЙ ПРОГРЕСС</div><h1>Моё тело</h1>'+
