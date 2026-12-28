@@ -140,7 +140,7 @@ document.addEventListener('click',async e=>{let b=e.target.closest('button');if(
     return {weight:top,text:'Пока сохрани вес. Постарайся постепенно выйти на 8–12 повторений с запасом 2–3 повтора.'};
   }
   function workoutHistory(){
-    const a=[...s.workouts].sort((x,y)=>y.date.localeCompare(x.date));
+    const a=s.workouts.map((w,i)=>({...w,_i:i})).sort((x,y)=>y.date.localeCompare(x.date));
     let html=a.map(w=>'<div class="card"><div class="row"><b>'+esc(w.date)+'</b><span class="pill">'+(w.exercises||[]).length+' упражн.</span></div>'+
       (w.exercises||[]).map(ex=>{
         const rec=recommendation(ex.name);
@@ -148,7 +148,7 @@ document.addEventListener('click',async e=>{let b=e.target.closest('button');if(
           (ex.sets||[]).map((st,i)=>(i+1)+') '+fmt(st.weight)+' кг × '+st.reps+' · запас '+st.rir).join(' &nbsp; ')+'</small>'+
           '<p class="muted">Следующий ориентир: '+(rec.weight===null?'подобрать стартовый вес':fmt(rec.weight)+' кг')+' — '+esc(rec.text)+'</p></div>';
       }).join('')+(w.note?'<small>'+esc(w.note)+'</small>':'')+
-      '<div class="row">'+btn('workoutEdit','Изменить','secondary')+btn('workoutDelete','Удалить','danger')+'</div></div>').join('');
+      '<div class="row">'+'<button class="secondary" data-act="workoutEdit" data-i="'+w._i+'">Изменить</button><button class="danger" data-act="workoutDelete" data-i="'+w._i+'">Удалить</button>'+'</div></div>').join('');
     const legacy=s.fitness.length?'<div class="card"><h3>Старые записи занятий</h3>'+s.fitness.slice().reverse().map(x=>'<div class="entry">'+esc(x.date)+' · '+esc(x.minutes)+' мин'+(x.note?' · '+esc(x.note):'')+'</div>').join('')+'</div>':'';
     return html||'<p class="muted">Пока нет силовых тренировок. Добавь первую запись — история начнёт собираться автоматически.</p>'+legacy;
   }
@@ -206,12 +206,10 @@ document.addEventListener('click',async e=>{let b=e.target.closest('button');if(
     if(a==='workoutAdd'){e.preventDefault();e.stopImmediatePropagation();openWorkout();return;}
     if(a==='workoutEdit'||a==='workoutDelete'){
       e.preventDefault();e.stopImmediatePropagation();
-      const card=b.closest('.card'),cards=Array.from($('view').querySelectorAll('.section>.card, .section .card'));
-      const visible=Array.from($('view').querySelectorAll('.card')).filter(x=>x.querySelector('.row .pill'));
-      const target=visible[Array.from($('view').querySelectorAll('.card')).indexOf(card)];
-      const idx=Array.from($('view').querySelectorAll('.card')).filter(x=>x.querySelector('.row .pill')).indexOf(card);
-      if(a==='workoutEdit'){if(idx>=0)openWorkout(s.workouts.slice().sort((x,y)=>y.date.localeCompare(x.date))[idx] ? s.workouts.indexOf(s.workouts.slice().sort((x,y)=>y.date.localeCompare(x.date))[idx]) : -1);}
-      else if(idx>=0){const item=s.workouts.slice().sort((x,y)=>y.date.localeCompare(x.date))[idx];const real=s.workouts.indexOf(item);if(confirm('Удалить тренировку?')){s.workouts.splice(real,1);save();render();}}
+      const idx=Number(b.dataset.i);
+      if(!Number.isInteger(idx)||idx<0||idx>=s.workouts.length)return;
+      if(a==='workoutEdit')openWorkout(idx);
+      else if(confirm('Удалить тренировку?')){s.workouts.splice(idx,1);save();render();}
       return;
     }
   },true);
