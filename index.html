@@ -434,7 +434,8 @@ body.dark .recovery-card p{color:var(--muted)}
     if(a==='calendarNoteEdit'){e.preventDefault();e.stopImmediatePropagation();openCalendarNote(selectedDate,Number(b.dataset.i));return;}
     if(a==='calendarNoteDelete'){
       e.preventDefault();e.stopImmediatePropagation();
-      const idx=Number(b.dataset.i);
+      const rawIndex=b.dataset.i!==undefined?b.dataset.i:$('modal').dataset.calendarNoteIndex;
+      const idx=Number(rawIndex);
       if(Number.isInteger(idx)&&idx>=0&&idx<s.calendarNotes.length&&confirm('Удалить это напоминание?')){
         s.calendarNotes.splice(idx,1);save();$('modal').close();render();
       }
