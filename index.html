@@ -187,8 +187,8 @@ document.addEventListener('click',async e=>{let b=e.target.closest('button');if(
     ];
     if(!draft.length)draft=[{name:'',sets:[{weight:'',reps:8,rir:2}]}];
     const renderBuilder=()=>{
-      $('exerciseBuilder').innerHTML=draft.map((ex,i)=>'<div class="exercise-editor">'+
-        '<div class="row"><b>Упражнение '+(i+1)+'</b><button type="button" class="danger mini-button" data-builder="remove-ex" data-ex="'+i+'">Удалить</button></div>'+
+      $('exerciseBuilder').innerHTML=(draft.length?draft.map((ex,i)=>'<div class="exercise-editor">'+
+        '<div class="exercise-title-row"><b>Упражнение '+(i+1)+'</b><button type="button" class="remove-exercise-icon" data-builder="remove-ex" data-ex="'+i+'" aria-label="Удалить упражнение '+(i+1)+'" title="Удалить упражнение">×</button></div>'+
         '<label>Название<input data-builder="name" data-ex="'+i+'" value="'+esc(ex.name||'')+'" placeholder="Например, жим лёжа" required maxlength="70"></label>'+
         '<div class="set-editor-head"><span>Подход</span><span>Вес, кг</span><span>Повторы</span><span>Запас</span><span></span></div>'+
         (ex.sets||[]).map((st,j)=>'<div class="set-editor-row"><b>'+(j+1)+'</b>'+
@@ -196,7 +196,7 @@ document.addEventListener('click',async e=>{let b=e.target.closest('button');if(
           '<input aria-label="Повторы" data-builder="reps" data-ex="'+i+'" data-set="'+j+'" type="number" min="1" max="100" step="1" value="'+esc(st.reps??'')+'" required>'+
           '<select aria-label="Повторы в запасе" data-builder="rir" data-ex="'+i+'" data-set="'+j+'">'+[0,1,2,3,4,5].map(n=>'<option value="'+n+'" '+(Number(st.rir??2)===n?'selected':'')+'>'+n+'</option>').join('')+'</select>'+
           '<button type="button" class="secondary mini-button" data-builder="remove-set" data-ex="'+i+'" data-set="'+j+'">×</button></div>').join('')+
-        '<button type="button" class="secondary add-set" data-builder="add-set" data-ex="'+i+'">＋ Добавить подход</button></div>').join('')+
+        '<button type="button" class="secondary add-set" data-builder="add-set" data-ex="'+i+'">＋ Добавить подход</button></div>').join(''):'<div class="exercise-empty">Пока нет упражнений. Добавь первое, когда будешь готов.</div>')+
       '<button type="button" class="secondary add-exercise" data-builder="add-ex">＋ Добавить упражнение</button>';
     };
     $('modal').innerHTML='<div class="row"><h2>'+(old?'Изменить тренировку':'Новая тренировка')+'</h2>'+btn('close','×','secondary')+'</div>'+
@@ -218,7 +218,7 @@ document.addEventListener('click',async e=>{let b=e.target.closest('button');if(
       const btnEl=e.target.closest('button[data-builder]');if(!btnEl)return;
       const ex=Number(btnEl.dataset.ex),set=Number(btnEl.dataset.set),action=btnEl.dataset.builder;
       if(action==='add-ex')draft.push({name:'',sets:[{weight:'',reps:8,rir:2}]});
-      if(action==='remove-ex'&&draft.length>1)draft.splice(ex,1);
+      if(action==='remove-ex')draft.splice(ex,1);
       if(action==='add-set')draft[ex].sets.push({weight:draft[ex].sets.at(-1)?.weight??'',reps:8,rir:2});
       if(action==='remove-set'&&draft[ex].sets.length>1)draft[ex].sets.splice(set,1);
       renderBuilder();
@@ -854,5 +854,41 @@ body.dark .analytics-insight{background:var(--card)}
 .progression-search{margin:12px 0}.progression-search input{margin-top:5px}.progression-list{display:grid;gap:7px}.progression-item{border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden}.progression-item[hidden]{display:none}.progression-item summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;cursor:pointer}.progression-item summary::-webkit-details-marker{display:none}.progression-item summary:after{content:'⌄';color:var(--muted);font-size:18px;margin-left:2px}.progression-item[open] summary:after{transform:rotate(180deg)}.progression-item-title{min-width:0;display:grid;gap:2px}.progression-item-title b{overflow-wrap:anywhere}.progression-item-title small{font-size:11px}.progression-next{font-weight:750;color:var(--green);white-space:nowrap;font-variant-numeric:tabular-nums}.progression-detail{padding:0 12px 12px;border-top:1px solid var(--line)}
 .set-editor-head,.set-editor-row{grid-template-columns:26px minmax(0,1.15fr) minmax(0,.8fr) 48px 30px;gap:4px}.set-editor-row input,.set-editor-row select{width:100%;padding:8px 2px;font-size:13px}
 @media(max-width:390px){.exercise-editor{padding:9px}.set-editor-head,.set-editor-row{grid-template-columns:22px minmax(0,1.1fr) minmax(0,.75fr) 43px 28px;gap:3px}.set-editor-row input,.set-editor-row select{font-size:12px;padding:8px 1px}.mini-button{min-width:28px;width:28px;height:34px}.set-editor-head{font-size:9px}}
+</style>
+
+<style>
+/* Stage 9 — visual consistency and workout editor polish */
+:root{--surface-soft:var(--soft);--control-bg:var(--card)}
+body{line-height:1.5;-webkit-font-smoothing:antialiased}
+main{width:100%;max-width:760px}
+.card{background:var(--card);border-color:var(--line)}
+button{font-weight:650;transition:transform .12s ease,background-color .12s ease,box-shadow .12s ease}
+button:active{transform:scale(.985)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d99a5c;outline-offset:2px}
+input,textarea,select{background:var(--control-bg);border-radius:12px;min-height:44px}
+textarea{min-height:88px;resize:vertical}
+label{line-height:1.35;color:var(--ink)}
+.exercise-editor{position:relative;padding:16px 12px 12px;margin:12px 0 14px;border-radius:18px;background:var(--card);box-shadow:0 3px 12px #203b3308}
+.exercise-title-row{display:flex;align-items:center;min-height:30px;padding-right:42px;margin:0 0 8px}
+.exercise-title-row b{font-size:14px;letter-spacing:.01em}
+.remove-exercise-icon{position:absolute;top:10px;right:10px;width:34px;min-width:34px;height:34px;min-height:34px;padding:0;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--soft);color:var(--muted);font-size:22px;font-weight:400;line-height:1}
+.remove-exercise-icon:hover{background:var(--orange);color:var(--ink)}
+.exercise-empty{padding:18px 12px;margin:12px 0;text-align:center;border:1px dashed var(--line);border-radius:16px;color:var(--muted);font-size:13px}
+.set-editor-head{letter-spacing:.01em}
+.add-set,.add-exercise{min-height:42px}
+.body-hint{line-height:1.45}
+body.dark .body-hint{background:#493b2d;color:#f0e9df}
+body.dark .calendar-reminders .card{border-color:var(--line)}
+body.dark .remove-exercise-icon{background:var(--soft);color:var(--muted)}
+body.dark .remove-exercise-icon:hover{background:#493b2d;color:#f0e9df}
+@media(max-width:390px){
+  main{padding-left:12px;padding-right:12px}
+  .exercise-editor{padding:14px 9px 10px}
+  .exercise-title-row{padding-right:38px}
+  .remove-exercise-icon{top:8px;right:8px;width:32px;min-width:32px;height:32px;min-height:32px}
+  .set-editor-head,.set-editor-row{grid-template-columns:22px minmax(0,1.1fr) minmax(0,.75fr) 43px 28px;gap:3px}
+  .set-editor-row input,.set-editor-row select{font-size:13px;padding:8px 1px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
 </style>
 </body></html>
