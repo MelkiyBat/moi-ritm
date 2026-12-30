@@ -196,8 +196,7 @@ document.addEventListener('click',async e=>{let b=e.target.closest('button');if(
           '<input aria-label="Повторы" data-builder="reps" data-ex="'+i+'" data-set="'+j+'" type="number" min="1" max="100" step="1" value="'+esc(st.reps??'')+'" required>'+
           '<select aria-label="Повторы в запасе" data-builder="rir" data-ex="'+i+'" data-set="'+j+'">'+[0,1,2,3,4,5].map(n=>'<option value="'+n+'" '+(Number(st.rir??2)===n?'selected':'')+'>'+n+'</option>').join('')+'</select>'+
           '<button type="button" class="secondary mini-button" data-builder="remove-set" data-ex="'+i+'" data-set="'+j+'">×</button></div>').join('')+
-        '<button type="button" class="secondary add-set" data-builder="add-set" data-ex="'+i+'">＋ Добавить подход</button></div>').join('')+
-      '').join(''):'<div class="exercise-empty">Пока нет упражнений. Добавь первое, когда будешь готов.</div>')+
+        '<button type="button" class="secondary add-set" data-builder="add-set" data-ex="'+i+'">＋ Добавить подход</button></div>').join(''):'<div class="exercise-empty">Пока нет упражнений. Добавь первое, когда будешь готов.</div>')+
       '<button type="button" class="secondary add-exercise" data-builder="add-ex">＋ Добавить упражнение</button>';
     };
     $('modal').innerHTML='<div class="row"><h2>'+(old?'Изменить тренировку':'Новая тренировка')+'</h2>'+btn('close','×','secondary')+'</div>'+
