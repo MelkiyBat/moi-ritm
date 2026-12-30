@@ -1,4 +1,5 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f1eee8"><title>МОЙ РИТМ</title><style>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f1eee8">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>МОЙ РИТМ</title><style>
 *{box-sizing:border-box} :root{--bg:#f1eee8;--card:#faf9f6;--ink:#293b35;--muted:#75817b;--green:#315c4d;--soft:#e1e9e3;--line:#e4e3dc;--orange:#f0e5d7}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,sans-serif}main{max-width:760px;margin:auto;padding:16px 16px 100px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{margin-bottom:20px}.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.08em}.logo{background:var(--green);color:white;border-radius:12px;padding:8px 11px;font-size:21px}.muted,small{color:var(--muted);font-size:13px}h1{font-size:29px;letter-spacing:-1.1px;line-height:1.15;margin:12px 0 16px}h2{font-size:21px;letter-spacing:-.6px;margin:0 0 10px}h3{margin:0;font-size:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:10px 0;box-shadow:0 2px 6px #263c3010}.hero{background:var(--green);color:#fff;border:0;padding:22px;position:relative;overflow:hidden}.hero h2{font-size:28px;line-height:1.12;max-width:240px}.hero p{color:#d1dfd5}.eyebrow{font-size:10px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-bottom:8px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid .card{margin:0}.big{font-size:28px;font-weight:700;letter-spacing:-1px}.action{display:flex;align-items:center;gap:12px;text-align:left;width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:14px;border-radius:18px;margin:9px 0}.action .sym{background:var(--soft);border-radius:12px;padding:10px;font-size:18px}.action .plus{margin-left:auto;color:var(--muted)}button,input,textarea,select{font:inherit}button{border:0;border-radius:12px;padding:10px 14px;background:var(--green);color:white;cursor:pointer}button:active{opacity:.75}.secondary{background:var(--soft);color:var(--green)}.hero button{background:#f3f0e6;color:var(--green)}.section{margin-top:24px}.stat{font-size:20px;font-weight:700}.pill{font-size:11px;background:var(--soft);border-radius:20px;padding:3px 8px}nav{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding:5px 3px max(7px,env(safe-area-inset-bottom));z-index:2}nav button{flex:1;max-width:130px;background:transparent;color:var(--muted);padding:5px 2px;font-size:11px}nav button.active{color:var(--green);font-weight:750}nav span{display:block;font-size:21px;line-height:1.4}nav .active span{background:var(--soft);border-radius:12px;max-width:48px;margin:auto}dialog{border:0;border-radius:24px;background:var(--card);color:var(--ink);width:min(94%,500px);max-height:88vh;overflow:auto;padding:20px}dialog::backdrop{background:#15281d77}label{display:block;font-size:14px;margin:9px 0}input,textarea,select{display:block;width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-top:4px}textarea{min-height:90px}.entry{padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.danger{color:#a34838;background:var(--orange)}#status{color:var(--green);font-size:13px}body.dark{--bg:#17251f;--card:#24382e;--ink:#e7eee8;--muted:#a8b7ae;--green:#42765e;--soft:#344d40;--line:#3a5145;--orange:#493b2d}
 </style><style>
 :root{--bg:#f4f2eb;--card:#fffefa;--ink:#203b33;--muted:#667970;--green:#17634f;--soft:#e1eee7;--line:#e1e6dc;--orange:#f6e5d1;--blue:#dce9f5}
@@ -406,7 +407,7 @@ body.dark .recovery-card p{color:var(--muted)}
       '<div class="calendar-grid">'+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>'<div class="calendar-weekday">'+x+'</div>').join('')+cells.join('')+'</div>'+
       '<small class="muted">Точки отмечают дни, в которые есть записи в приложении.</small></div>'+
       '<div class="card"><h2>'+dateLabel(selectedDate)+'</h2>'+detail+'</div>'+
-      '<div class="card"><div class="row"><h2>Мои напоминания</h2>'+btn('calendarNoteAdd','＋ Добавить','secondary')+'</div>'+noteList+'</div>';
+      '<div class="card"><div class="row"><h2>Мои напоминания</h2>'+btn('calendarNoteAdd','＋ Добавить','secondary')+btn('calendarExportICS','В календарь телефона','secondary')+btn('calendarEnableNotifications','Разрешить уведомления','secondary')+'</div>'+noteList+'</div>';
     const changeCalendarPeriod=()=>{const y=Number($('calendarYearSelect').value),m=Number($('calendarMonthSelect').value),max=new Date(y,m,0,12).getDate(),day=Math.min(Number(selectedDate.slice(-2)),max);calendarMonth=y+'-'+String(m).padStart(2,'0');selectedDate=calendarMonth+'-'+String(day).padStart(2,'0');renderCalendar();};
     $('calendarMonthSelect').onchange=changeCalendarPeriod;$('calendarYearSelect').onchange=changeCalendarPeriod;
   }
@@ -636,5 +637,153 @@ body.dark .analytics-insight{background:var(--card)}
 .backup-section button[disabled]{opacity:.45;cursor:not-allowed}
 .backup-foot{background:var(--orange);border-radius:12px;padding:12px;margin-top:8px;color:var(--ink)}
 </style>
+
+
+<style>
+.pwa-card{background:linear-gradient(135deg,#e5efe8,#fffefa);border-color:#d6e5da}
+.pwa-symbol{display:grid;place-items:center;width:44px;height:44px;border-radius:15px;background:#17634f;color:white;font-size:25px;flex-shrink:0}
+.pwa-card p{font-size:13px;margin:8px 0 12px}
+.progression-row{padding:13px 0;border-bottom:1px solid var(--line)}
+.progression-row:last-child{border-bottom:0}
+.progression-head,.progression-value{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.progression-value{margin:8px 0 3px;color:var(--muted);font-size:13px}
+.progression-value strong{font-size:21px;color:var(--green);font-variant-numeric:tabular-nums}
+.progression-reason{font-size:12px;margin:6px 0 0}
+.progression-summary{margin:12px 0}
+body.dark .pwa-card{background:var(--card)}
+</style>
+
+
+<script>
+/* STAGE_6 — PWA install, offline shell, Android calendar reminders and body progression */
+(function(){
+  let installPrompt=null;
+  let swRegistration=null;
+  const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  const localGet=(k,fallback)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??fallback}catch(e){return fallback}};
+  const localSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+  const datePlus=(value,days)=>{const d=new Date(value+'T12:00:00');d.setDate(d.getDate()+days);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+  const daysUntil=date=>Math.round((new Date(date+'T12:00:00')-new Date(today()+'T12:00:00'))/86400000);
+  const dueNotes=()=>s.calendarNotes.map((x,i)=>({x,i,days:daysUntil(x.date)})).filter(r=>[0,1,3].includes(r.days));
+  const icsEscape=value=>String(value||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');
+  const icsDate=value=>value.replace(/-/g,'');
+  function exportICS(){
+    const notes=s.calendarNotes.map((x,i)=>({...x,_i:i})).filter(x=>x.date>=today()&&x.title);
+    if(!notes.length){$('status').textContent='Нет будущих напоминаний для экспорта.';return;}
+    const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+    const events=notes.map(x=>{
+      const end=icsDate(datePlus(x.date,1));
+      const desc=icsEscape(x.note||x.title);
+      const uid='moi-ritm-'+icsDate(x.date)+'-'+x._i+'@moi-ritm';
+      return ['BEGIN:VEVENT','UID:'+uid,'DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+icsDate(x.date),'DTEND;VALUE=DATE:'+end,'SUMMARY:'+icsEscape(x.title),'DESCRIPTION:'+desc,
+        'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEscape('Скоро: '+x.title),'TRIGGER:-P3D','END:VALARM',
+        'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEscape('Завтра: '+x.title),'TRIGGER:-P1D','END:VALARM',
+        'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEscape('Сегодня: '+x.title),'TRIGGER:PT0S','END:VALARM','END:VEVENT'].join('\r\n');
+    });
+    const calendar=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MOI RITM//Android Reminders//RU','CALSCALE:GREGORIAN','METHOD:PUBLISH',...events,'END:VCALENDAR'].join('\r\n');
+    const blob=new Blob([calendar],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download='moi-ritm-reminders.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+    $('status').textContent='Файл календаря скачан. Открой его на Android и добавь события в календарь.';
+  }
+  async function notifyDue(){
+    if(!('Notification' in window)||Notification.permission!=='granted')return;
+    const sent=localGet('moi-ritm-notified-v1',[]);
+    for(const row of dueNotes()){
+      const key=row.i+'|'+row.x.date+'|'+row.days;
+      if(sent.includes(key))continue;
+      const label=row.days===3?'Через 3 дня':row.days===1?'Завтра':'Сегодня';
+      const options={body:row.x.note||label+' · '+row.x.date,tag:'moi-ritm-'+key,data:{url:'./'}};
+      try{
+        const reg=swRegistration||await navigator.serviceWorker?.ready;
+        if(reg&&reg.showNotification)await reg.showNotification(label+': '+row.x.title,options);
+        else new Notification(label+': '+row.x.title,options);
+        sent.push(key);
+      }catch(e){}
+    }
+    localSet('moi-ritm-notified-v1',sent.slice(-200));
+  }
+  async function enableNotifications(){
+    if(!('Notification' in window)){alert('Этот браузер не поддерживает уведомления. Используй экспорт напоминаний в календарь Android.');return;}
+    try{
+      const permission=await Notification.requestPermission();
+      if(permission==='granted'){await notifyDue();$('status').textContent='Уведомления разрешены. При открытии приложения будут приходить актуальные напоминания. Для уведомлений при закрытом сайте добавь .ics-файл в календарь Android.';}
+      else $('status').textContent='Разрешение не выдано. Можно использовать экспорт в календарь Android.';
+    }catch(e){$('status').textContent='Не удалось включить уведомления в этом браузере.';}
+  }
+  function showInstallCard(){
+    if(page!=='home'||isStandalone())return;
+    const section=document.createElement('section');section.className='section';
+    section.innerHTML='<div class="card pwa-card"><div class="row"><div><div class="eyebrow">МОЁ ПРИЛОЖЕНИЕ</div><h2>Установить «Мой ритм»</h2></div><span class="pwa-symbol">◈</span></div><p class="muted">Добавь приложение на главный экран Android. Оно будет открываться отдельно от вкладок браузера и сможет работать офлайн после первого запуска.</p><button data-act="pwaInstall">'+(installPrompt?'Установить приложение':'Как установить на Android')+'</button></div>';
+    $('view').appendChild(section);
+  }
+  async function installApp(){
+    if(isStandalone()){$('status').textContent='Приложение уже установлено.';return;}
+    if(installPrompt){
+      installPrompt.prompt();
+      try{await installPrompt.userChoice}catch(e){}
+      installPrompt=null;render();return;
+    }
+    alert('На Android: открой меню Chrome (⋮) и выбери «Установить приложение» или «Добавить на главный экран». Если такого пункта нет, обнови страницу по HTTPS и открой её в Chrome.');
+  }
+  function progressionRows(){
+    const map=new Map();
+    (s.workouts||[]).slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).forEach(w=>{
+      (w.exercises||[]).forEach(ex=>{
+        const name=String(ex.name||'').trim(),key=name.toLocaleLowerCase('ru-RU');
+        if(!key)return;
+        map.set(key,{name,date:w.date,sets:Array.isArray(ex.sets)?ex.sets:[]});
+      });
+    });
+    return [...map.values()].sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+  }
+  function nextLoad(row){
+    const sets=row.sets.filter(x=>Number.isFinite(Number(x.weight))&&Number(x.weight)>=0&&Number(x.reps)>0);
+    if(!sets.length)return {weight:null,reason:'Нет корректных подходов.'};
+    const top=Math.max(...sets.map(x=>Number(x.weight)));
+    const inTarget=sets.every(x=>Number(x.reps)>=8&&Number(x.reps)<=12&&Number(x.rir??2)>=2);
+    const tooHard=sets.some(x=>Number(x.reps)<6&&Number(x.rir??2)<=1);
+    if(inTarget&&top>0)return {weight:Math.round((top+2.5)*100)/100,reason:'Все подходы в диапазоне 8–12 повторений с запасом. Можно осторожно прибавить 2,5 кг.'};
+    if(tooHard)return {weight:Math.max(0,Math.round((top-2.5)*100)/100),reason:'Было слишком тяжело. Снизь нагрузку примерно на 2,5 кг и проверь технику.'};
+    return {weight:top,reason:'Пока закрепи этот вес и постепенно улучши повторы или запас.'};
+  }
+  function renderBodyProgress(){
+    if(page!=='body')return;
+    const view=$('view');if(view.querySelector('#body-strength-progress'))return;
+    const rows=progressionRows(),recent=(s.workouts||[]).filter(w=>daysUntil(w.date)<=6&&daysUntil(w.date)>=0).length;
+    const box=document.createElement('section');box.id='body-strength-progress';box.className='section';
+    let content='';
+    if(!rows.length)content='<p class="muted">Запиши первую силовую тренировку — здесь появятся история упражнений и ориентир следующего рабочего веса.</p>';
+    else content=rows.map(row=>{
+      const next=nextLoad(row);
+      return '<div class="progression-row"><div class="progression-head"><b>'+esc(row.name)+'</b><span class="pill">'+esc(row.date)+'</span></div>'+
+        '<div class="progression-value"><span>Следующий вес</span><strong>'+(next.weight===null?'—':next.weight.toLocaleString('ru-RU')+' кг')+'</strong></div>'+
+        '<small class="muted">Последние подходы: '+row.sets.map(x=>Number(x.weight).toLocaleString('ru-RU')+' кг × '+x.reps+' · запас '+(x.rir??2)).join(' / ')+'</small>'+
+        '<p class="muted progression-reason">'+esc(next.reason)+'</p></div>';
+    }).join('');
+    box.innerHTML='<div class="card"><div class="row"><div><div class="eyebrow">СИЛА И ВОССТАНОВЛЕНИЕ</div><h2>Прогресс тренировок</h2></div><button class="secondary" data-page="fitness">Открыть журнал</button></div>'+
+      '<div class="grid progression-summary"><div class="body-metric"><small>Силовых за 7 дней</small><div class="value">'+recent+'</div></div><div class="body-metric"><small>Упражнений с историей</small><div class="value">'+rows.length+'</div></div></div>'+content+
+      '<p class="muted">Рекомендация — ориентир, а не команда повышать вес. Если техника ухудшается, появляется боль или сильная усталость, оставь вес прежним или снизь его.</p></div>';
+    const firstSection=view.querySelector('.section');
+    if(firstSection)view.insertBefore(box,firstSection);else view.appendChild(box);
+  }
+  const previousRender=render;
+  render=function(){previousRender();showInstallCard();renderBodyProgress();};
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;if(page==='home')render();});
+  window.addEventListener('appinstalled',()=>{installPrompt=null;$('status').textContent='«Мой ритм» установлен на устройство.';render();});
+  document.addEventListener('click',function(e){
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.act==='calendarExportICS'){e.preventDefault();e.stopImmediatePropagation();exportICS();return;}
+    if(b.dataset.act==='calendarEnableNotifications'){e.preventDefault();e.stopImmediatePropagation();enableNotifications();return;}
+    if(b.dataset.act==='pwaInstall'){e.preventDefault();e.stopImmediatePropagation();installApp();return;}
+  },true);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)notifyDue();});
+  if('serviceWorker' in navigator&&location.protocol==='https:'){
+    navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(reg=>{swRegistration=reg;notifyDue();}).catch(()=>{});
+  }
+  if(page==='home')showInstallCard();
+  renderBodyProgress();
+  notifyDue();
+})();
+</script>
 
 </body></html>
