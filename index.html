@@ -480,6 +480,11 @@ body.dark .calendar-reminders .card{background:var(--card)}
 
 <style>
 /* Analytics stage 4 */
+/* Seven navigation items remain reachable on narrow phones via horizontal swipe. */
+nav{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 64px;max-width:none}
+
 .analytics-period label{display:block;min-width:0}
 .analytics-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .analytics-kpi{background:var(--soft);border:1px solid var(--line);border-radius:17px;padding:13px;min-width:0}
