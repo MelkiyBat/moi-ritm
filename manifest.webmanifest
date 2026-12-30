@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Мой ритм",
+  "short_name": "Мой ритм",
+  "description": "Личный ритм: работа, тренировки, тело и напоминания",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f2eb",
+  "theme_color": "#17634f",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
