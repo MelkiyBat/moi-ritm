@@ -791,8 +791,8 @@ body.dark .analytics-insight{background:var(--card)}
 .backup-status.compact{padding:11px 13px;margin:8px 0 12px}
 .backup-status.compact p{margin:4px 0 0;font-size:12px}
 .settings-foot{display:block;padding:8px 3px}
-.date-stepper,.number-stepper{display:flex;align-items:center;gap:6px;margin-top:4px}
-.date-stepper input,.number-stepper input{margin:0;min-width:0;flex:1}
+.date-stepper,.number-stepper,.select-stepper{display:flex;align-items:center;gap:6px;margin-top:4px}
+.date-stepper input,.number-stepper input,.select-stepper select{margin:0;min-width:0;flex:1}
 .stepper-button{width:40px;min-width:40px;height:42px;padding:0;border-radius:12px;background:var(--soft);color:var(--green);font-size:22px;line-height:1}
 .stepper-button:disabled{opacity:.35}
 .exercise-editor{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:12px;margin:12px 0}
@@ -818,11 +818,20 @@ body.dark .analytics-insight{background:var(--card)}
       const next=document.createElement('button');next.type='button';next.className='stepper-button';next.textContent='+';next.dataset.control='step';next.dataset.delta='1';next.setAttribute('aria-label',type==='number'?'Увеличить значение':'Следующая дата');
       input.parentNode.insertBefore(wrap,input);wrap.append(prev,input,next);
     });
+    root.querySelectorAll('select#analyticsMonth').forEach(select=>{
+      if(select.closest('.select-stepper'))return;
+      const wrap=document.createElement('div');wrap.className='select-stepper';
+      const prev=document.createElement('button');prev.type='button';prev.className='stepper-button';prev.textContent='‹';prev.dataset.control='select-step';prev.dataset.delta='-1';prev.setAttribute('aria-label','Предыдущий месяц');
+      const next=document.createElement('button');next.type='button';next.className='stepper-button';next.textContent='›';next.dataset.control='select-step';next.dataset.delta='1';next.setAttribute('aria-label','Следующий месяц');
+      select.parentNode.insertBefore(wrap,select);wrap.append(prev,select,next);
+    });
   }
   enhanceControls();
   const observer=new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches?.('input'))enhanceControls(n.parentNode);enhanceControls(n);}})));
   observer.observe(document.body,{childList:true,subtree:true});
   document.addEventListener('click',e=>{
+    const selectButton=e.target.closest('button[data-control="select-step"]');
+    if(selectButton){const select=selectButton.parentElement.querySelector('select');if(!select)return;const next=Math.max(0,Math.min(select.options.length-1,select.selectedIndex+Number(selectButton.dataset.delta)));if(next!==select.selectedIndex){select.selectedIndex=next;select.dispatchEvent(new Event('change',{bubbles:true}));}return;}
     const b=e.target.closest('button[data-control="step"]');if(!b)return;
     const input=b.parentElement.querySelector('input');if(!input)return;
     const delta=Number(b.dataset.delta),step=Number(input.step)||1,min=input.min===''?-Infinity:Number(input.min),max=input.max===''?Infinity:Number(input.max);
