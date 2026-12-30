@@ -767,10 +767,11 @@ body.dark .analytics-insight{background:var(--card)}
   render=function(){previousRender();renderBodyProgress();};
   document.addEventListener('click',function(e){
     const b=e.target.closest('button');if(!b)return;
-    if(b.dataset.act==='calendarExportICS'){e.preventDefault();e.stopImmediatePropagation();exportICS();return;}
+    
     if(b.dataset.act==='calendarEnableNotifications'){e.preventDefault();e.stopImmediatePropagation();enableNotifications();return;}
   },true);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)notifyDue();});
+  setInterval(()=>{if(!document.hidden)notifyDue();},60000);
   if('serviceWorker' in navigator&&location.protocol==='https:'){
     navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(reg=>{swRegistration=reg;notifyDue();}).catch(()=>{});
   }
