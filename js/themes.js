@@ -9,19 +9,6 @@
   ];
   const valid=()=>themes.some(t=>t.id===s.theme);
   const paletteIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.4-3.4 1.7 1.7 0 0 1 1.2-2.9H17a4 4 0 0 0 4-4c0-4.3-4-7.7-9-7.7Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/><circle cx="17.5" cy="11" r="1"/></svg>';
-  function brandMarkSvg(theme,viewBox='0 0 512 512'){
-    const a=theme.accent, d=theme.detail;
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+viewBox+'" aria-hidden="true">'+
-      '<path d="M105 330 C115 220 181 139 279 119" fill="none" stroke="'+d+'" stroke-width="15" stroke-linecap="round" opacity=".8"/>'+
-      '<circle cx="286" cy="103" r="29" fill="'+a+'"/>'+
-      '<path d="M260 151 C231 174 214 207 219 235 C224 260 247 270 270 256 L302 235" fill="none" stroke="'+a+'" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"/>'+
-      '<path d="M248 174 C220 179 191 198 174 222" fill="none" stroke="'+a+'" stroke-width="27" stroke-linecap="round"/>'+
-      '<path d="M270 177 C296 184 318 203 333 228" fill="none" stroke="'+a+'" stroke-width="27" stroke-linecap="round"/>'+
-      '<path d="M248 257 C229 285 205 313 181 338" fill="none" stroke="'+a+'" stroke-width="30" stroke-linecap="round"/>'+
-      '<path d="M269 257 C292 281 322 304 355 321" fill="none" stroke="'+a+'" stroke-width="30" stroke-linecap="round"/>'+
-      '<path d="M130 371 C190 395 267 397 333 371" fill="none" stroke="'+d+'" stroke-width="13" stroke-linecap="round" opacity=".85"/>'+
-    '</svg>';
-  }
   function applyTheme(){
     if(!valid()){const legacy={porcelain:'nature',apricot:'sunrise',arctic:'sky'};s.theme=legacy[s.theme]||'nature';}
     const theme=themes.find(t=>t.id===s.theme)||themes[3];
@@ -34,21 +21,6 @@
     if(icon)icon.innerHTML=paletteIcon;
     const meta=document.querySelector('meta[name="theme-color"]');
     if(meta)meta.content=theme.bg;
-    // One shared human mark for the in-app brand and browser icon; palette changes recolor both.
-    const logo=document.querySelector('.logo');
-    if(logo){
-      logo.innerHTML=brandMarkSvg(theme);
-      logo.style.background='linear-gradient(145deg,'+theme.card+','+theme.soft+')';
-      logo.style.color=theme.accent;
-      logo.style.boxShadow='0 7px 18px '+theme.accent+'30';
-    }
-    const iconSvg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="brandbg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+theme.card+'"/><stop offset="1" stop-color="'+theme.soft+'"/></linearGradient></defs><rect width="512" height="512" rx="118" fill="url(#brandbg)"/>'+brandMarkSvg(theme).replace('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true">','').replace('</svg>','')+'</svg>';
-    const iconUrl='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(iconSvg);
-    document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]').forEach(l=>l.href=iconUrl);
-    if(!document.querySelector('link[rel="apple-touch-icon"]')){
-      const apple=document.createElement('link');apple.rel='apple-touch-icon';apple.href=iconUrl;document.head.appendChild(apple);
-    }
-  }
   function openPicker(){
     const modal=$('modal');
     modal.classList.add('theme-picker');
