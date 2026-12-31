@@ -35,9 +35,11 @@ const cloud=(()=>{
     }catch(e){show('Не синхронизировано: '+(navigator.onLine?e.message:'нет сети'))}
     finally{busy=false;if(c.dirty&&!c.conflict&&state.startsWith('Синхр'))later()}
   }
-  const later=()=>{clearTimeout(timer);timer=setTimeout(sync,1500)};
-  addEventListener('online',()=>sync());
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+  // Автоматическая облачная синхронизация временно отключена: приложение работает локально.
+  // changed() по-прежнему отмечает локальные изменения, но не запускает сетевые запросы.
+  const later=()=>{};
+  // addEventListener('online',()=>sync());
+  // document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
   return{changed(){seq++;c.dirty=true;keep();later();mark()},sync,mark,
     connect(token){c={token,dirty:false};keep();return sync()},
     off(){c={};keep();show('Отключено')},
