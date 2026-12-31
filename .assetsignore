@@ -1,0 +1,7 @@
+wrangler.jsonc
+.git
+node_modules
+.npmrc
+worker
+README.md
+.assetsignore
