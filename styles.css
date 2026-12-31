@@ -360,7 +360,7 @@ nav span{display:block}nav .app-icon{display:block;width:24px;height:24px;margin
 .dash-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .dash-actions button{min-width:0;padding:10px 2px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:12px}
 .dash-actions button>span:first-child{display:grid;place-items:center;margin:0 auto 4px;color:var(--green)}.dash-actions .app-icon{width:24px;height:24px}.dash-actions small{display:none}.dash-actions b{font-size:11px}
-.today-card{padding:14px}.today-card h2{font-size:18px;margin:0}.today-card p{margin:10px 0 0}.today-card .metric-line{padding:6px 0}
+.today-card{padding:14px;position:relative}.today-card:has(.record-actions){padding-top:43px}.today-card h2{font-size:18px;margin:0}.today-card p{margin:10px 0 0}.today-card .metric-line{padding:6px 0}
 dialog{box-sizing:border-box;width:100%;max-width:560px;max-height:90dvh;margin:auto auto 0;border:0;border-radius:28px 28px 0 0;padding:20px 18px max(20px,env(safe-area-inset-bottom));background:var(--card);color:var(--ink);overflow:auto}
 dialog[open]{animation:sheet .22s ease-out}@keyframes sheet{from{transform:translateY(40px);opacity:0}}
 dialog::backdrop{background:#0007}
@@ -378,7 +378,7 @@ button:focus:not(:focus-visible){outline:none;box-shadow:none}
 .record-entry{padding:13px 82px 13px 0;min-height:54px}
 .record-content{min-width:0;overflow-wrap:anywhere}
 .record-actions{position:absolute;top:7px;right:0;display:flex;align-items:center;gap:6px}
-.record-icon{width:34px;min-width:34px;height:34px;min-height:34px;padding:0;display:grid;place-items:center;border:1px solid var(--line);border-radius:11px;background:var(--soft);color:var(--green);font-size:18px;font-weight:500;line-height:1}
+.record-icon{width:30px;min-width:30px;height:30px;min-height:30px;padding:0;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--green);font-size:16px;font-weight:500;line-height:1}
 .record-icon.delete{background:transparent;color:var(--muted)}
 .record-icon:active{background:var(--green);color:#fff;transform:scale(.94)}
 .workout-card{padding-top:54px}
