@@ -1,0 +1,2 @@
+render();
+cloud.sync();

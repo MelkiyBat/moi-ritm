@@ -1,5 +1,5 @@
-const CACHE='moi-ritm-shell-v4';
-const SHELL=['./','./index.html','./manifest.webmanifest','./icon.svg'];
+const CACHE='moi-ritm-shell-v11';
+const SHELL=['./','./index.html','./manifest.webmanifest','./icon.svg','./styles.css','./js/core.js','./js/safety.js','./js/body.js','./js/workouts.js','./js/recovery.js','./js/calendar.js','./js/analytics.js','./js/backup.js','./js/progress.js','./js/controls.js','./js/themes.js','./js/home.js','./js/boot.js','./js/cloud.js','./icon-180.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting()));
 });
@@ -8,10 +8,10 @@ self.addEventListener('activate',event=>{
 });
 self.addEventListener('fetch',event=>{
   const req=event.request;
-  if(req.method!=='GET'||new URL(req.url).origin!==self.location.origin)return;
+  if(req.method!=='GET'||new URL(req.url).origin!==self.location.origin||new URL(req.url).pathname.startsWith('/api/'))return;
   if(req.mode==='navigate'){
     event.respondWith(fetch(req).then(response=>{
-      const copy=response.clone();caches.open(CACHE).then(cache=>cache.put('./',copy));return response;
+      if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put('./',copy));}return response;
     }).catch(()=>caches.match(req).then(hit=>hit||caches.match('./index.html')||caches.match('./'))));
     return;
   }
