@@ -938,8 +938,8 @@ body[data-theme="porcelain"]{
  --soft:#e5eee7;--line:#e4e1d8;--orange:#f4e4d2;--blue:#e5edf1;color-scheme:light;
 }
 body[data-theme="neon"]{
- --bg:#0d0e14;--card:#171923;--ink:#f3f3fb;--muted:#a3a5b8;--green:#c1ff45;
- --soft:#282b35;--line:#353847;--orange:#ff914d;--blue:#292541;color-scheme:dark;
+ --bg:#151a20;--card:#202830;--ink:#edf2ed;--muted:#a4b0ad;--green:#a6d6ad;
+ --soft:#2b3838;--line:#39464a;--orange:#e6ad82;--blue:#344453;color-scheme:dark;
 }
 body[data-theme="midnight"]{
  --bg:#0d1729;--card:#15243a;--ink:#edf4ff;--muted:#9aacc4;--green:#55c5ff;
@@ -950,7 +950,7 @@ body[data-theme="rose"] .hero,body[data-theme="rose"] .body-hero{background:line
 body[data-theme="apricot"] .hero,body[data-theme="apricot"] .body-hero{background:linear-gradient(125deg,#713b25 0%,#c9682d 58%,#f0a45f 100%)}
 body[data-theme="arctic"] .hero,body[data-theme="arctic"] .body-hero{background:linear-gradient(125deg,#244968 0%,#397fbd 58%,#77b6e2 100%)}
 body[data-theme="porcelain"] .hero,body[data-theme="porcelain"] .body-hero{background:linear-gradient(125deg,#24483d 0%,#28715c 58%,#78a18b 100%)}
-body[data-theme="neon"] .hero,body[data-theme="neon"] .body-hero{background:linear-gradient(125deg,#252044 0%,#463b78 56%,#9b4ce0 100%);border:1px solid #5b4b92}
+body[data-theme="neon"] .hero,body[data-theme="neon"] .body-hero{background:linear-gradient(125deg,#263a39 0%,#365653 58%,#668477 100%);border:1px solid #526b65}
 body[data-theme="midnight"] .hero,body[data-theme="midnight"] .body-hero{background:linear-gradient(125deg,#142c4c 0%,#20527a 58%,#368bb5 100%)}
 body[data-theme="rose"] .hero p,body[data-theme="rose"] .hero small,
 body[data-theme="apricot"] .hero p,body[data-theme="apricot"] .hero small,
@@ -958,11 +958,11 @@ body[data-theme="arctic"] .hero p,body[data-theme="arctic"] .hero small,
 body[data-theme="porcelain"] .hero p,body[data-theme="porcelain"] .hero small,
 body[data-theme="neon"] .hero p,body[data-theme="neon"] .hero small,
 body[data-theme="midnight"] .hero p,body[data-theme="midnight"] .hero small{color:#f5f7fb}
-body[data-theme="neon"] .hero .big{color:#d7ff83;text-shadow:0 0 24px #c1ff4540}
-body[data-theme="neon"] .header-icon-button.active,body[data-theme="neon"] nav button.active{color:#c1ff45;border-color:#c1ff45}
-body[data-theme="neon"] button.primary{background:#c1ff45;color:#171923}
-body[data-theme="neon"] .calendar-day.selected{border-color:#c1ff45}
-body[data-theme="neon"] .calendar-dot{color:#c1ff45}
+body[data-theme="neon"] .hero .big{color:#d8ead2;text-shadow:none}
+body[data-theme="neon"] .header-icon-button.active,body[data-theme="neon"] nav button.active{color:#b9dfbd;border-color:#8eae98}
+body[data-theme="neon"] button.primary{background:#a6d6ad;color:#1b2926}
+body[data-theme="neon"] .calendar-day.selected{border-color:#a6d6ad}
+body[data-theme="neon"] .calendar-dot{color:#a6d6ad}
 body[data-theme="midnight"] .header-icon-button,body[data-theme="neon"] .header-icon-button{background:var(--card);border-color:var(--line)}
 body[data-theme="midnight"] nav,body[data-theme="neon"] nav{background:var(--card);border-color:var(--line)}
 body[data-theme="midnight"] .dash-actions button,body[data-theme="neon"] .dash-actions button{background:var(--card);border-color:var(--line)}
@@ -994,7 +994,7 @@ body[data-theme="neon"] .body-hint,body[data-theme="midnight"] .body-hint{backgr
     {id:'apricot',name:'Apricot',label:'Персик · тёплая карамель',dark:false,bg:'#fff4e9',card:'#fffaf4',accent:'#d96f2e'},
     {id:'arctic',name:'Arctic Blue',label:'Ледяной голубой · сталь',dark:false,bg:'#edf5fc',card:'#fbfdff',accent:'#397fbd'},
     {id:'porcelain',name:'Porcelain',label:'Молочный фарфор · хвоя',dark:false,bg:'#f5f2eb',card:'#fffefa',accent:'#28715c'},
-    {id:'neon',name:'Neon Pulse',label:'Графит · электрический лайм',dark:true,bg:'#0d0e14',card:'#171923',accent:'#c1ff45'},
+    {id:'neon',name:'Carbon Studio',label:'Графит · шалфей · тёплая медь',dark:true,bg:'#151a20',card:'#202830',accent:'#a6d6ad'},
     {id:'midnight',name:'Midnight Ocean',label:'Ночной синий · холодный циан',dark:true,bg:'#0d1729',card:'#15243a',accent:'#55c5ff'}
   ];
   const valid=()=>themes.some(t=>t.id===s.theme);
@@ -1011,6 +1011,13 @@ body[data-theme="neon"] .body-hint,body[data-theme="midnight"] .body-hint{backgr
     if(icon)icon.innerHTML=paletteIcon;
     const meta=document.querySelector('meta[name="theme-color"]');
     if(meta)meta.content=theme.bg;
+    // Live browser/app-page icon follows the selected palette.
+    const iconSvg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="'+theme.accent+'"/><circle cx="256" cy="256" r="152" fill="none" stroke="'+(theme.dark?'#26333a':'#ffffff')+'" stroke-width="26"/><path d="M256 126v130l92 58" fill="none" stroke="'+(theme.dark?'#f2f4ee':'#ffffff')+'" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="256" r="20" fill="'+(theme.dark?'#e6ad82':'#f0bd83')+'"/></svg>';
+    const iconUrl='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(iconSvg);
+    document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]').forEach(link=>link.href=iconUrl);
+    if(!document.querySelector('link[rel="apple-touch-icon"]')){
+      const apple=document.createElement('link');apple.rel='apple-touch-icon';apple.href=iconUrl;document.head.appendChild(apple);
+    }
   }
   function openPicker(){
     const modal=$('modal');
