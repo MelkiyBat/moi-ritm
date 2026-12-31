@@ -1,0 +1,27 @@
+name: Local storage regression tests
+on:
+  pull_request:
+    paths:
+      - 'js/storage.js'
+      - 'js/core.js'
+      - 'js/backup.js'
+      - 'tests/**'
+      - '.github/workflows/storage-tests.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'js/storage.js'
+      - 'js/core.js'
+      - 'js/backup.js'
+      - 'tests/**'
+      - '.github/workflows/storage-tests.yml'
+jobs:
+  storage-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --check js/storage.js && node --check js/core.js && node --check js/backup.js && node --check js/boot.js && node --check sw.js
+      - run: node --test tests/*.test.cjs
