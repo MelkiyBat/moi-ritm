@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "moi-ritm",
+  "compatibility_date": "2026-12-30",
+  "main": "worker/index.js",
+  "assets": { "directory": ".", "binding": "ASSETS" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "moi-ritm-prod",
+      "database_id": "7bca357c-e651-40a4-8679-9f23f98ba170"
+    }
+  ],
+  "previews": {
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "moi-ritm-preview",
+        "database_id": "60392d1c-4c09-419a-9471-85947830b184"
+      }
+    ]
+  }
+}
