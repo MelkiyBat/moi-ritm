@@ -4,17 +4,11 @@
     {id:'rose',name:'Rose Dream',label:'Нежность · пудра и ягоды',dark:false,bg:'#fff0f5',card:'#fffafd',accent:'#b83f70',detail:'#f5bfd0',ink:'#48283a',muted:'#7d5e70',soft:'#f8dce7',line:'#efd0dd',orange:'#fbe0d7',blue:'#e7e4f6'},
     {id:'sunrise',name:'Sunrise Energy',label:'Энергия · персик и терракота',dark:false,bg:'#fff1e5',card:'#fffaf4',accent:'#bd4b27',detail:'#f4c18b',ink:'#4b2d22',muted:'#7b5a4a',soft:'#f8dfca',line:'#efd1ba',orange:'#f7d8bd',blue:'#e8e8ed'},
     {id:'sky',name:'Sky Balance',label:'Гармония · небо и сапфир',dark:false,bg:'#eaf4ff',card:'#fafdff',accent:'#1763b7',detail:'#b7d7ff',ink:'#1e3551',muted:'#526d8c',soft:'#d8e9fb',line:'#cbdff3',orange:'#f5e5d7',blue:'#d9eafb'},
-    {id:'neon',name:'Neon Pulse',label:'Технологии · ночь и спектр',dark:true,bg:'#10121d',card:'#191d2d',accent:'#58e6c1',detail:'#d26cff',ink:'#f3f5ff',muted:'#a4abc4',soft:'#252a43',line:'#343b5b',orange:'#ff9b70',blue:'#26365a'},
+    {id:'neon',name:'Carbon Studio',label:'Графит · шалфей · тёплая медь',dark:true,bg:'#151a20',card:'#202830',accent:'#a6d6ad',detail:'#e6ad82',ink:'#edf2ed',muted:'#a4b0ad',soft:'#2b3838',line:'#39464a',orange:'#e6ad82',blue:'#344453'},
     {id:'midnight',name:'Midnight Calm',label:'Баланс · индиго и лунный свет',dark:true,bg:'#101a35',card:'#192747',accent:'#91aaff',detail:'#e3e8ff',ink:'#f0f3ff',muted:'#a0afd0',soft:'#25365d',line:'#35466d',orange:'#4d3d5a',blue:'#243d70'}
   ];
   const valid=()=>themes.some(t=>t.id===s.theme);
   const paletteIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.4-3.4 1.7 1.7 0 0 1 1.2-2.9H17a4 4 0 0 0 4-4c0-4.3-4-7.7-9-7.7Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/><circle cx="17.5" cy="11" r="1"/></svg>';
-  function brandMarkSvg(theme,viewBox='0 0 512 512'){
-    const a=theme.accent;
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+viewBox+'" aria-hidden="true">'+
-      '<g transform="scale(5.12)"><circle cx="50" cy="30" r="9" fill="#f4b860"/><path d="M48 82C48 56 36 44 18 42C18 66 30 80 48 82ZM52 82C52 56 64 44 82 42C82 66 70 80 52 82Z" fill="'+a+'"/></g>'+
-    '</svg>';
-  }
   function applyTheme(){
     if(!valid()){const legacy={porcelain:'nature',apricot:'sunrise',arctic:'sky'};s.theme=legacy[s.theme]||'nature';}
     const theme=themes.find(t=>t.id===s.theme)||themes[3];
@@ -27,18 +21,6 @@
     if(icon)icon.innerHTML=paletteIcon;
     const meta=document.querySelector('meta[name="theme-color"]');
     if(meta)meta.content=theme.bg;
-    // One shared human mark for the in-app brand and browser icon; palette changes recolor both.
-    const logo=document.querySelector('.logo');
-    if(logo){
-      logo.innerHTML=brandMarkSvg(theme);
-      logo.style.background='linear-gradient(145deg,'+theme.card+','+theme.soft+')';
-      logo.style.color=theme.accent;
-      logo.style.boxShadow='0 7px 18px '+theme.accent+'30';
-    }
-    const iconSvg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="brandbg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+theme.card+'"/><stop offset="1" stop-color="'+theme.soft+'"/></linearGradient></defs><rect width="512" height="512" rx="118" fill="url(#brandbg)"/>'+brandMarkSvg(theme).replace('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true">','').replace('</svg>','')+'</svg>';
-    const iconUrl='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(iconSvg);
-    document.querySelectorAll('link[rel="icon"]').forEach(l=>l.href=iconUrl);
-  }
   function openPicker(){
     const modal=$('modal');
     modal.classList.add('theme-picker');
