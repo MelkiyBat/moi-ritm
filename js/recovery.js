@@ -18,7 +18,7 @@
   }
   function history(){
     const a=byDate().slice(0,7);if(!a.length)return '<p class="muted">История появится после первой отметки.</p>';
-    return a.map(x=>'<div class="recovery-row"><div class="meta"><b>'+x.date.split('-').reverse().join('.')+'</b><br><small>Сон '+fmt(x.sleep)+' ч · энергия '+x.energy+'/5 · усталость '+x.fatigue+'/5</small></div><span class="recovery-tag">'+(x.training==='yes'?'Тренировка':'Без тренировки')+'</span><button class="secondary" data-act="recoveryEdit" data-date="'+x.date+'">Изменить</button></div>').join('');
+    return a.map(x=>'<div class="recovery-row"><div class="meta"><b>'+x.date.split('-').reverse().join('.')+'</b><br><small>Сон '+fmt(x.sleep)+' ч · энергия '+x.energy+'/5 · усталость '+x.fatigue+'/5</small></div><span class="recovery-tag">'+(x.training==='yes'?'Тренировка':'Без тренировки')+'</span><div class="record-actions"><button type="button" data-act="recoveryEdit" data-date="'+x.date+'" aria-label="Изменить отметку" title="Изменить">✎</button><button type="button" data-act="recoveryDeleteDirect" data-date="'+x.date+'" aria-label="Удалить отметку" title="Удалить">×</button></div></div>').join('');
   }
   function renderRecovery(){
     const check=latestToday(),late=new Date().getHours()>=20;
@@ -57,6 +57,7 @@
     const b=e.target.closest('button');if(!b)return;const a=b.dataset.act;
     if(a==='recoveryAdd'){e.preventDefault();e.stopImmediatePropagation();openCheck();return;}
     if(a==='recoveryEdit'){e.preventDefault();e.stopImmediatePropagation();openCheck(b.dataset.date||dayKey());return;}
+    if(a==='recoveryDeleteDirect'){e.preventDefault();e.stopImmediatePropagation();const d=b.dataset.date;if(d&&confirm('Удалить отметку за этот день?')){s.recoveryChecks=s.recoveryChecks.filter(x=>x.date!==d);save();render();}return;}
     if(a==='recoveryDelete'){
       e.preventDefault();e.stopImmediatePropagation();const d=$('modal').dataset.recoveryDate;
       if(d&&confirm('Удалить отметку за этот день?')){s.recoveryChecks=s.recoveryChecks.filter(x=>x.date!==d);save();$('modal').close();render();}
