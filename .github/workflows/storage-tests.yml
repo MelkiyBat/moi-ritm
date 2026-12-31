@@ -23,5 +23,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --check js/storage.js && node --check js/core.js && node --check js/backup.js && node --check js/boot.js
+      - run: node --check js/storage.js && node --check js/core.js && node --check js/backup.js && node --check js/boot.js && node --check sw.js
       - run: node --test tests/*.test.cjs
