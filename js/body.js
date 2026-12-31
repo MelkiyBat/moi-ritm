@@ -16,7 +16,7 @@
   function history(){
     const a=s.bodyMeasurements.map((x,i)=>({...x,_i:i})).sort((x,y)=>y.date.localeCompare(x.date));
     if(!a.length)return '<p class="muted">История пока пустая.</p>';
-    return a.map(x=>'<div class="body-history-row"><div class="meta"><b>'+nfmt(x.weight)+' кг</b><br><small>'+dmy(x.date)+(x.note?' · '+esc(x.note):'')+'</small></div><div class="actions"><button class="secondary" data-act="bodyEdit" data-i="'+x._i+'">✎</button><button class="secondary" data-act="bodyDelete" data-i="'+x._i+'">×</button></div></div>').join('');
+    return a.map(x=>'<div class="body-history-row"><div class="meta"><b>'+nfmt(x.weight)+' кг</b><br><small>'+dmy(x.date)+(x.note?' · '+esc(x.note):'')+'</small></div><div class="actions"><button type="button" data-act="bodyEdit" data-i="'+x._i+'" aria-label="Изменить измерение" title="Изменить">✎</button><button type="button" data-act="bodyDelete" data-i="'+x._i+'" aria-label="Удалить измерение" title="Удалить">×</button></div></div>').join('');
   }
   function renderBody(){
     if(!s.bodyProfile)s.bodyProfile={height:'',goal:'Набор мышечной массы',createdAt:today()};
