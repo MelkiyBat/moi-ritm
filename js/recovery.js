@@ -23,7 +23,7 @@
   function renderRecovery(){
     const check=latestToday(),late=new Date().getHours()>=20;
     const prompt=!check&&late?'<div class="recovery-card"><div class="eyebrow">ВЕЧЕРНИЙ ЧЕК-ИН</div><h2>Как прошёл день?</h2><p>Пара минут помогут заметить, хватает ли тебе сна и восстановления после работы.</p><button data-act="recoveryAdd">Заполнить отметку</button></div>':'';
-    const todayCard=check?'<div class="recovery-card"><div class="eyebrow">СЕГОДНЯ УЖЕ ОТМЕЧЕНО</div><h2>Данные сохранены</h2><p>Сон '+fmt(check.sleep)+' ч · энергия '+check.energy+'/5 · усталость '+check.fatigue+'/5.</p><button data-act="recoveryEdit" data-date="'+check.date+'">Изменить отметку</button></div>':'';
+    const todayCard=check?'<div class="recovery-card recovery-today-card"><div class="record-actions"><button type="button" class="record-icon" data-act="recoveryEdit" data-date="'+check.date+'" aria-label="Изменить отметку" title="Изменить">✎</button></div><div class="eyebrow">СЕГОДНЯ УЖЕ ОТМЕЧЕНО</div><h2>Данные сохранены</h2><p>Сон '+fmt(check.sleep)+' ч · энергия '+check.energy+'/5 · усталость '+check.fatigue+'/5.</p></div>':'';
     const area=document.createElement('section');area.className='section';area.innerHTML='<h2>Восстановление</h2>'+prompt+todayCard+
       '<div class="card"><div class="row"><h3>Последние 7 дней</h3><span class="pill">Недельный обзор</span></div>'+weekly()+'</div>'+
       '<div class="card"><div class="row"><h3>История самочувствия</h3>'+btn('recoveryAdd','＋ Отметить')+'</div>'+history()+'</div>'+
