@@ -437,3 +437,11 @@ button:focus:not(:focus-visible){outline:none;box-shadow:none}
 .journal-full-text{font-size:13px;line-height:1.6;color:var(--ink);margin-top:7px}
 .journal-full-text strong{font-weight:750}
 .journal-full-text em{font-style:italic}
+
+
+/* Journal checklist */
+.journal-checklist{list-style:none;padding-left:0!important;margin:7px 0 9px!important}
+.journal-task{display:flex;align-items:flex-start;gap:8px;margin:6px 0!important;padding:2px 0}
+.journal-task input[type="checkbox"]{appearance:auto;-webkit-appearance:checkbox;flex:0 0 18px;width:18px;height:18px;min-height:18px;margin:2px 0 0;padding:0;border:0;border-radius:4px;accent-color:var(--green);box-shadow:none}
+.journal-task span{flex:1;min-width:0;line-height:1.5}
+.journal-format-toolbar button[data-format="task"]{font-size:19px}
