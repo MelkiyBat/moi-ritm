@@ -1,4 +1,4 @@
-const CACHE='moi-ritm-shell-v11';
+const CACHE='moi-ritm-shell-v12';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icon.svg','./styles.css','./js/core.js','./js/safety.js','./js/body.js','./js/workouts.js','./js/recovery.js','./js/calendar.js','./js/analytics.js','./js/backup.js','./js/progress.js','./js/controls.js','./js/themes.js','./js/home.js','./js/boot.js','./js/cloud.js','./icon-180.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting()));
