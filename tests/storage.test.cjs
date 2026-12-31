@@ -59,3 +59,14 @@ test('validated restore replaces corrupt data and unlocks writes', () => {
   assert.deepEqual(db.state, restored);
   assert.deepEqual(db.save({ ...restored, rate: 500 }), { ok: true });
 });
+
+const fs = require('node:fs');
+const path = require('node:path');
+test('new storage helper loads before core and is precached offline', () => {
+  const root = path.join(__dirname, '..');
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+  assert.ok(html.indexOf('./js/storage.js') < html.indexOf('./js/core.js'));
+  assert.match(sw, /moi-ritm-shell-v13/);
+  assert.match(sw, /'\.\/js\/storage\.js'/);
+});
