@@ -307,7 +307,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;mi
 .brand>div{min-width:0;white-space:nowrap}
 .brand small{white-space:nowrap}
 .logo{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;padding:0;border-radius:19px;overflow:hidden}
-.logo svg{width:54px;height:54px;display:block}
+.logo img{width:54px;height:54px;display:block}
 .header-tools{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex:0 0 auto}
 .header-icon-button{width:50px;height:50px;min-width:50px;min-height:50px;flex:0 0 50px;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 3px 10px #0000000a}
 .header-icon-button svg,.header-icon-button .theme-icon svg{width:23px;height:23px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -317,7 +317,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;mi
 @media(max-width:560px){
  header{gap:7px;padding:8px}
  .logo{width:48px;height:48px;flex-basis:48px;border-radius:16px}
- .logo svg{width:45px;height:45px}
+ .logo img{width:45px;height:45px}
  .brand{gap:7px}
  .brand>div{font-size:14px}
  .brand small{font-size:9px!important}
@@ -328,7 +328,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;mi
 @media(max-width:390px){
  header{gap:5px;padding:7px}
  .logo{width:42px;height:42px;flex-basis:42px;border-radius:14px}
- .logo svg{width:39px;height:39px}
+ .logo img{width:39px;height:39px}
  .brand{gap:6px}
  .brand>div{font-size:12px}
  .brand small{display:none!important}
