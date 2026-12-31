@@ -367,3 +367,38 @@ dialog::backdrop{background:#0007}
 @media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
 .line-chart{display:block;width:100%;overflow:visible}.line-chart polyline{fill:none;stroke:var(--green);stroke-width:3;stroke-linejoin:round}.line-chart circle{fill:var(--green)}.line-chart text{fill:var(--muted);font-size:11px;text-anchor:middle}
 .header-icon-button.dot{position:relative}.header-icon-button.dot::after{content:"";position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#e4792f}
+
+
+/* Touch feedback and compact record actions */
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus:not(:focus-visible){outline:none;box-shadow:none}
+.stepper-button{transition:background-color .14s ease,color .14s ease,transform .14s ease,box-shadow .14s ease}
+.stepper-button:active{background:var(--green);color:#fff;transform:scale(.94);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 18%,transparent)}
+.record-entry,.workout-card{position:relative}
+.record-entry{padding:13px 82px 13px 0;min-height:54px}
+.record-content{min-width:0;overflow-wrap:anywhere}
+.record-actions{position:absolute;top:7px;right:0;display:flex;align-items:center;gap:6px}
+.record-icon{width:34px;min-width:34px;height:34px;min-height:34px;padding:0;display:grid;place-items:center;border:1px solid var(--line);border-radius:11px;background:var(--soft);color:var(--green);font-size:18px;font-weight:500;line-height:1}
+.record-icon.delete{background:transparent;color:var(--muted)}
+.record-icon:active{background:var(--green);color:#fff;transform:scale(.94)}
+.workout-card{padding-top:54px}
+.workout-card>.record-actions{top:12px;right:12px}
+.workout-card>.workout-heading{position:absolute;top:16px;left:16px;right:92px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.body-history-row,.recovery-row,.calendar-note{position:relative;padding-right:82px}
+.body-history-row .actions,.recovery-row .record-actions,.calendar-note-actions{position:absolute;top:8px;right:0;display:flex;gap:6px;flex-shrink:0}
+.body-history-row .actions button,.recovery-row .record-actions button,.calendar-note-actions button{width:34px;min-width:34px;height:34px;min-height:34px;padding:0;display:grid;place-items:center;border:1px solid var(--line);border-radius:11px;background:var(--soft);color:var(--green);font-size:18px}
+.body-history-row .actions button:last-child,.recovery-row .record-actions button:last-child,.calendar-note-actions button:last-child{background:transparent;color:var(--muted)}
+.recovery-row{display:block;min-height:60px;padding-top:12px;padding-bottom:12px}
+.recovery-row .meta{padding-right:0}
+.calendar-note{padding-top:12px;padding-bottom:12px}
+.calendar-note>div:first-child{padding-right:0}
+@media(max-width:380px){
+  .record-entry{padding-right:76px}
+  .record-actions{gap:4px}
+  .record-icon{width:32px;min-width:32px;height:32px;min-height:32px}
+  .workout-card{padding-top:52px}
+  .workout-card>.workout-heading{left:12px;right:84px;top:14px}
+  .workout-card>.record-actions{top:10px;right:10px}
+  .body-history-row,.recovery-row,.calendar-note{padding-right:76px}
+  .body-history-row .actions button,.recovery-row .record-actions button,.calendar-note-actions button{width:32px;min-width:32px;height:32px;min-height:32px}
+}
