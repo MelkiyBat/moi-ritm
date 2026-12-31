@@ -8,8 +8,8 @@
 
 - Репозиторий: https://github.com/MelkiyBat/moi-ritm
 - Основная ветка: `main`
-- Зафиксированный HEAD на момент аудита: `f6de1fe2e2ea872556b7fc1b04b4f6817d659d94`
-- Последний merge в main: PR #24 — https://github.com/MelkiyBat/moi-ritm/pull/24 (документация); предыдущий merge приложения — PR #23.
+- Зафиксированный HEAD после merge PR #25: `27d2f41567b2d621bc742d64c7355fff7448cebf`
+- Последний merge в main: PR #25 — https://github.com/MelkiyBat/moi-ritm/pull/25 (документация аудита); предыдущий merge приложения — PR #23.
 - Предыдущий baseline merge: PR #22 в `cloudflare-test-setup`, commit `ace961027016f51d890211596885bd5620c80c5c`
 - GitHub Pages: https://melkiybat.github.io/moi-ritm/
 - Последний известный Pages run: #52969683904, commit `f6de1fe`, conclusion `success`: https://github.com/MelkiyBat/moi-ritm/actions/runs/52969683904
@@ -144,3 +144,14 @@
 4. Проверять JS, JSON, service worker и precache-пути.
 5. Открывать отдельный PR и ждать согласования перед merge.
 6. Не удалять старые ветки и PR до решения пользователя.
+
+
+## 2026-12-31 — выборочный перенос stage-18 UI (в разработке)
+
+- Ветка: `feat/stage18-visual-migration`, создана от main@27d2f41.
+- Источник визуальных решений: PR #20 / stage-18; исходная монолитная архитектура не переносится.
+- Перенос затрагивает `styles.css`, `js/themes.js`, `sw.js`; добавлены адаптивная навигация, стили графика тела и аналитики, Carbon Studio и динамическая иконка.
+- SW cache: `moi-ritm-shell-v13`; список precache и модульные подключения не менялись.
+- `localStorage` key `moi-ritm-v1`, структура данных и backup/restore не менялись.
+- Автоматическая облачная синхронизация остаётся отключённой.
+- Изменения не опубликованы в main; следующий шаг — Preview и статическая проверка, затем пользовательская проверка на Android.
