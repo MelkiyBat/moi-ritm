@@ -24,14 +24,14 @@
   }
   function openBackup(){
     pending=null;const i=cloud.info(),B=(act,text,cls='secondary')=>'<button type="button" class="'+cls+'" data-act="'+act+'">'+text+'</button>';
-    let last='';try{last=localStorage.getItem('moi-ritm-last-backup')||''}catch(e){}
+    let last='';try{last=localStorage.getItem('moi-ritm-last-export')||''}catch(e){}
     const group=(title,body,open)=>'<details class="setting-group"'+(open?' open':'')+'><summary>'+title+'</summary><div class="setting-content">'+body+'</div></details>';
     $('modal').innerHTML='<div class="row"><h2>Настройки</h2>'+B('backupClose','×')+'</div>'+
       group('Оформление','<p>Шесть тем на выбор.</p>'+B('themeToggle','Выбрать тему'))+
       group('Работа и тело','<label>Ставка за час, ₽<input id="rate" type="number" data-step="10" min="0" value="'+esc(s.rate)+'"></label>'+B('rate','Сохранить ставку')+' '+B('bodyProfile','Рост и цель'))+
       group('Напоминания',B('calendarEnableNotifications','Разрешить уведомления'))+
       group('Облако',(i.on?'<p id="cloudState">'+esc(i.state)+'</p>'+B('cloudSync','Синхронизировать','')+' '+B('cloudPush','Оставить данные этого устройства')+' '+B('cloudPull','Взять данные из облака')+' '+B('cloudOff','Отключить'):'<label>Ключ синхронизации<input id="cloudKey" type="password" autocomplete="off"></label>'+B('cloudOn','Подключить','')+'<p id="cloudState" class="muted">Тот же ключ, что задан в Cloudflare.</p>'),i.state.includes('различаются'))+
-      group('Резервная копия','<p class="muted">Последняя копия: '+(last?last.split('-').reverse().join('.'):'ещё не было')+'</p>'+B('backupExport','↓ Скачать копию','')+'<label>Восстановить из файла<input id="backupFile" type="file" accept=".json,application/json"></label><div id="backupPreview" class="muted">Файл ещё не выбран.</div><button type="button" class="secondary" data-act="backupRestore" disabled>Восстановить</button>');
+      group('Резервная копия','<p class="muted">Последний запуск экспорта: '+(last?last.split('-').reverse().join('.'):'ещё не было')+'</p>'+B('backupExport','↓ Скачать копию','')+'<label>Восстановить из файла<input id="backupFile" type="file" accept=".json,application/json"></label><div id="backupPreview" class="muted">Файл ещё не выбран.</div><button type="button" class="secondary" data-act="backupRestore" disabled>Восстановить</button>');
     $('backupFile').onchange=async e=>{
       pending=null;const out=$('backupPreview'),button=$('modal').querySelector('[data-act="backupRestore"]');
       button.disabled=true;
@@ -48,15 +48,17 @@
   }
   function openSettingsAgain(){if($('modal').open){$('modal').close();openBackup();$('cloudState').closest('details').open=true;}}
   function exportBackup(){
+    if(storage.loadError){$('status').textContent='Экспорт остановлен: хранилище не удалось прочитать. Восстанови данные из ранее сохранённой копии, чтобы не создать пустой файл.';return;}
     const payload={app:'moi-ritm',version:2,createdAt:new Date().toISOString(),data:s};
+    let url='';
     try{
       const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
-      const url=URL.createObjectURL(blob),a=document.createElement('a');
-      try{localStorage.setItem('moi-ritm-last-backup',today())}catch(e){}
+      url=URL.createObjectURL(blob);const a=document.createElement('a');
       a.href=url;a.download='moi-ritm-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();
+      try{localStorage.setItem('moi-ritm-last-export',today())}catch(e){}
       setTimeout(()=>URL.revokeObjectURL(url),1500);
-      $('status').textContent='Резервная копия подготовлена. Проверь папку «Загрузки».';
-    }catch(err){$('status').textContent='Не удалось создать копию. Освободи место на устройстве.';}
+      $('status').textContent='Экспорт запущен. Проверь папку «Загрузки»: браузер не сообщает приложению, завершилось ли сохранение файла.';
+    }catch(err){if(url)URL.revokeObjectURL(url);$('status').textContent='Не удалось запустить экспорт. Проверь свободное место и разрешения браузера.';}
   }
   function restoreBackup(){
     if(!pending)return;
@@ -65,7 +67,7 @@
     const restored=sanitize({...blank(),...pending.data});
     for(const k of backupArrays)if(!Array.isArray(restored[k]))restored[k]=[];
     try{
-      localStorage.setItem(key,JSON.stringify(restored));
+      storage.replace(restored);
       s=restored;pending=null;cloud.changed();$('modal').close();render();
       $('status').textContent='Данные восстановлены. Проверь разделы приложения.';
     }catch(err){$('status').textContent='Не удалось сохранить данные: возможно, не хватает места в памяти браузера. Текущие записи не заменены.';}
