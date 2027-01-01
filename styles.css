@@ -596,3 +596,25 @@ input[type="number"]{font-variant-numeric:tabular-nums}
 .target-weight-field{max-width:240px}
 .workout-datetime label{min-width:0}
 @media(max-width:390px){#modal{width:calc(100vw - 20px);padding:16px;border-radius:20px}#view .finance-actions{grid-template-columns:1fr 1fr}#view .finance-actions button:last-child{grid-column:1/-1}.setting-switch-row{padding:12px;gap:10px}.setting-switch-row small{max-width:26ch}}
+
+
+/* Contextual help and final spacing pass */
+.page-info-wrap{margin:0 0 10px}
+.page-info-wrap>.row{align-items:center;justify-content:flex-start;gap:10px}
+.page-info-wrap h1{margin:12px 0 10px;flex:0 1 auto}
+.page-info-wrap .app-info-button{margin-left:0;flex:0 0 30px}
+.app-info-panel{padding:11px 13px;margin:0 0 12px;border:1px solid var(--line);border-radius:13px;background:var(--soft);color:var(--muted);font-size:12px;line-height:1.55}
+.modal-heading{gap:9px}
+.modal-heading .app-info-button{flex:0 0 30px}
+#view .today-card:has(.record-actions){padding-top:12px}
+#view .today-card .record-actions{top:8px;right:9px}
+#view .today-card .record-content{min-width:0}
+#view .today-card .metric-line{padding:4px 0}
+#view .today-card p{margin:6px 0 0}
+#view .finance-actions button{overflow-wrap:anywhere}
+#view .practice-history .record-content{min-width:0}
+#view .practice-history .app-rich-text{max-height:150px;overflow:auto}
+.workout-target{margin:4px 0 2px;font-size:12px}
+.target-weight-field input{max-width:100%}
+.journal-tools input{min-width:0}
+@media(max-width:390px){.page-info-wrap h1{font-size:27px}.page-info-wrap>.row{gap:7px}.app-info-panel{font-size:11px}}
