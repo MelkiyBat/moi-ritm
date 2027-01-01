@@ -41,7 +41,7 @@
   }
   function renderWorkout(){
     const count=s.workouts.length, exercises=s.workouts.reduce((n,w)=>n+(w.exercises||[]).length,0);
-    $('view').innerHTML='<h1>Тренировки</h1>'+
+    $('view').innerHTML='<div class="page-info-wrap"><div class="row"><h1>Тренировки</h1><button type="button" class="app-info-button" data-info-toggle aria-label="Информация">i</button></div><div class="app-info-panel" hidden>Создавай программы, записывай плановую и фактическую нагрузку и смотри историю с рекомендациями по прогрессии.</div></div>' +
       '<div class="card hero"><div class="eyebrow">ТВОЯ СИСТЕМА ПРОГРЕССА</div><h2>Становись сильнее постепенно</h2><p>Записывай рабочие подходы — приложение сравнит их с прошлым результатом.</p><div class="hero-actions"><button data-act="workoutAdd">＋ Записать тренировку</button>'+(count?'<button data-act="workoutRepeat">↻ Повторить прошлую</button> ':'')+'<button data-act="rest">⏱ Отдых 90 с</button></div></div>'+
       '<div class="grid"><div class="body-metric"><small>Тренировок</small><div class="value">'+count+'</div></div><div class="body-metric"><small>Упражнений записано</small><div class="value">'+exercises+'</div></div></div>'+
       '<div class="section"><div class="row"><h2>История и рекомендации</h2></div><div class="journal-tools"><input id="workoutSearch" type="search" placeholder="Поиск по упражнениям"><input id="workoutDate" type="date" aria-label="Выбрать дату"></div><div class="app-scroll-region workout-history-scroll">'+workoutHistory()+'</div></div>'+
