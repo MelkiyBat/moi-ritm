@@ -36,7 +36,7 @@
           '<p class="muted">Следующий ориентир: '+(rec.weight===null?'подобрать стартовый вес':fmt(rec.weight)+' кг')+' — '+esc(rec.text)+'</p></div>';
       }).join('')+(w.note?'<div class="app-rich-text workout-note">'+formatJournalText(w.note)+'</div>':'')+
       '</div>').join('');
-    const legacy=s.fitness.length?'<div class="card"><h3>Старые записи занятий</h3>'+s.fitness.slice().reverse().map(x=>'<div class="entry">'+esc(x.date)+' · '+esc(x.minutes)+' мин'+(x.note?' · '+esc(x.note):'')+'</div>').join('')+'</div>':'';
+    const legacy=s.fitness.length?'<div class="card"><h3>Старые записи занятий</h3>'+s.fitness.slice().reverse().map(x=>'<div class="entry">'+esc(x.date)+' · '+esc(x.minutes)+' мин'+(x.note?'<div class="app-rich-text">'+formatJournalText(x.note)+'</div>':'')+'</div>').join('')+'</div>':'';
     return (html||'<p class="muted">Пока нет силовых тренировок.</p>')+legacy;
   }
   function renderWorkout(){
