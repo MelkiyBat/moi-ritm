@@ -123,7 +123,7 @@
     $('modal').showModal();
   }
   window.startWorkoutFromProgram=function(program){const mapped=(program.exercises||[]).map(ex=>({name:ex.name||'',targetWeight:ex.targetWeight??'',sets:[{weight:'',reps:8,rir:2}]}));openWorkout(-1,{date:today(),time:new Date().toTimeString().slice(0,5),exercises:mapped.length?mapped:[{name:'',targetWeight:'',sets:[{weight:'',reps:8,rir:2}]}],note:(program.title||'')+'\\n'+(program.note||'')});};
-  hooks.push(function(){if(page==='fitness'){renderWorkout();const search=$('workoutSearch'),date=$('workoutDate');const filter=()=>{const q=(search?.value||'').toLocaleLowerCase('ru-RU'),d=date?.value||'';$('view').querySelectorAll('.workout-history-scroll>.card').forEach(el=>{const dateText=d?d.split('-').reverse().join('.'):'';el.hidden=!!(q&&!el.textContent.toLocaleLowerCase('ru-RU').includes(q)||d&&!el.textContent.includes(dateText))})};search?.addEventListener('input',filter);date?.addEventListener('change',filter);}});
+  hooks.push(function(){if(page==='fitness'){renderWorkout();const search=$('workoutSearch'),date=$('workoutDate');const filter=()=>{const q=(search?.value||'').toLocaleLowerCase('ru-RU'),d=date?.value||'';$('view').querySelectorAll('.workout-history-scroll>.card').forEach(el=>{const dateText=d;el.hidden=!!(q&&!el.textContent.toLocaleLowerCase('ru-RU').includes(q)||d&&!el.textContent.includes(dateText))})};search?.addEventListener('input',filter);date?.addEventListener('change',filter);}});
   document.addEventListener('click',function(e){
     const b=e.target.closest('button');if(!b)return;
     const a=b.dataset.act;
