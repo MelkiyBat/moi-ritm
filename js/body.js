@@ -23,11 +23,11 @@
     if(!Array.isArray(s.bodyMeasurements))s.bodyMeasurements=[{date:today(),weight:73,note:'Стартовое измерение'}];
     const last=latest(),start=first(),delta=last&&start?Number(last.weight)-Number(start.weight):0,profile=s.bodyProfile;
     const bmi=last&&profile.height?Number(last.weight)/Math.pow(Number(profile.height)/100,2):0;
-    $('view').innerHTML='<div class="dash-date">ЛИЧНЫЙ ПРОГРЕСС</div><h1>Моё тело</h1>'+
+    $('view').innerHTML='<h1>Моё тело</h1>'+
       '<div class="card body-hero"><div class="eyebrow">ТЕКУЩАЯ ФОРМА</div><div class="big">'+(last?nfmt(last.weight)+' кг':'—')+'</div><p>Рост '+nfmt(profile.height)+' см · '+esc(profile.goal||'Цель не задана')+'</p><small>Последнее измерение: '+(last?dmy(last.date):'нет данных')+'</small></div>'+
       '<div class="grid"><div class="body-metric"><small>Изменение веса</small><div class="value">'+(delta>0?'+':'')+delta.toFixed(1).replace('.',',')+' кг</div><small>От первого измерения</small></div><div class="body-metric"><small>ИМТ</small><div class="value">'+(bmi?bmi.toFixed(1).replace('.',','):'—')+'</div><small>Справочный показатель</small></div></div>'+
       '<div class="section"><div class="row"><h2>Динамика веса</h2>'+btn('bodyAdd','＋ Измерить')+'</div>'+card('График веса',chart())+'</div>'+
-      '<div class="section">'+card('История измерений',history())+'</div>'+
+      '<div class="section">'+card('История измерений','<div class="app-scroll-region body-history-scroll">'+history()+'</div>')+'</div>'+
       '<div class="body-hint">Взвешивайся в одинаковых условиях, желательно утром после туалета. Суточные колебания веса нормальны — оцениваем тенденцию, а не отдельную цифру. ИМТ здесь только справочный показатель.</div>';
   }
   hooks.push(function(){
