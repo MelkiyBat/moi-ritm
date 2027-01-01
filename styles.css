@@ -653,3 +653,6 @@ body.dark .header-icon-button[data-act="settings"] .settings-flower-icon{filter:
 .search-calendar-control{width:42px;height:42px;right:3px;top:3px;border-radius:12px}
 .search-calendar-control span{display:grid;place-items:center;width:22px;height:22px}
 .search-calendar-control svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* The history filter owns its right-side calendar action; suppress any legacy adjacent add control. */
+#view .search-date-field + button{display:none!important}
