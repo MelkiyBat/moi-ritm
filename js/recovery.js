@@ -40,7 +40,7 @@
       '<label>Была отдельная тренировка?<select name="training"><option value="no" '+(x.training!=='yes'?'selected':'')+'>Нет</option><option value="yes" '+(x.training==='yes'?'selected':'')+'>Да</option></select></label>'+
       '<label>Энергия сегодня<select name="energy">'+[1,2,3,4,5].map(n=>'<option value="'+n+'" '+(Number(x.energy)===n?'selected':'')+'>'+n+' / 5</option>').join('')+'</select></label>'+
       '<label>Общая усталость<select name="fatigue">'+[1,2,3,4,5].map(n=>'<option value="'+n+'" '+(Number(x.fatigue)===n?'selected':'')+'>'+n+' / 5 — '+(['','Почти нет','Небольшая','Средняя','Сильная','Очень сильная'][n])+'</option>').join('')+'</select></label>'+
-      '<label>Комментарий, если нужно<textarea name="note" rows="2" maxlength="250">'+esc(x.note||'')+'</textarea></label>'+
+      '<div class="app-note-field"><label>Комментарий, если нужно<textarea name="note" rows="3" maxlength="1000">'+esc(x.note||'')+'</textarea></label>'+journalToolbar()+'</div>'+
       '<div class="row"><button>Сохранить</button>'+btn('close','Отмена','secondary')+(old?btn('recoveryDelete','Удалить','danger'):'')+'</div></form>';
     $('recoveryForm').onsubmit=e=>{
       e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
