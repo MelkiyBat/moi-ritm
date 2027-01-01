@@ -69,12 +69,13 @@
   function openWorkout(index=-1,copy=null){
     const old=index>=0?s.workouts[index]:null;
     const src=old||copy;
-    let draft=src?(src.exercises||[]).map(ex=>({name:ex.name,sets:(ex.sets||[]).map(st=>({...st}))})):[{name:'',sets:[{weight:'',reps:8,rir:2}]}];
+    let draft=src?(src.exercises||[]).map(ex=>({name:ex.name,targetWeight:ex.targetWeight??'',sets:(ex.sets||[]).map(st=>({...st}))})):[{name:'',sets:[{weight:'',reps:8,rir:2}]}];
     if(!draft.length)draft=[{name:'',sets:[{weight:'',reps:8,rir:2}]}];
     const renderBuilder=()=>{
       $('exerciseBuilder').innerHTML=(draft.length?draft.map((ex,i)=>'<div class="exercise-editor">'+
         '<div class="exercise-title-row"><b>Упражнение '+(i+1)+'</b><button type="button" class="remove-exercise-icon" data-builder="remove-ex" data-ex="'+i+'" aria-label="Удалить упражнение '+(i+1)+'" title="Удалить упражнение">×</button></div>'+
         '<label>Название<input list="exNames" data-builder="name" data-ex="'+i+'" value="'+esc(ex.name||'')+'" placeholder="Например, жим лёжа" required maxlength="70"></label>'+
+        '<label class="target-weight-field">Плановый вес, кг<input type="number" min="0" max="500" step="0.5" data-builder="target" data-ex="'+i+'" value="'+esc(ex.targetWeight??'')+'" placeholder="Например, 40"></label>'+
         '<div class="set-editor-head"><span>Подход</span><span>Вес, кг</span><span>Повторы</span><span>Запас</span><span></span></div>'+
         (ex.sets||[]).map((st,j)=>'<div class="set-editor-row"><b>'+(j+1)+'</b>'+
           '<input aria-label="Вес, кг" data-builder="weight" data-ex="'+i+'" data-set="'+j+'" type="number" min="0" max="500" step="0.5" value="'+esc(st.weight??'')+'" required>'+
@@ -85,7 +86,7 @@
       '<button type="button" class="secondary add-exercise" data-builder="add-ex">＋ Добавить упражнение</button>';
     };
     $('modal').innerHTML='<div class="row"><h2>'+(old?'Изменить тренировку':'Новая тренировка')+'</h2>'+btn('close','×','secondary')+'</div>'+
-      '<form id="workoutForm"><label>Дата<input name="date" type="date" value="'+esc(old?.date||today())+'" required></label>'+
+      '<form id="workoutForm"><div class="workout-datetime"><label>Дата<input name="date" type="date" value="'+esc(old?.date||today())+'" required></label><label>Время<input name="time" type="time" value="'+esc(old?.time||new Date().toTimeString().slice(0,5))+'"></label></div>'+
       '<datalist id="exNames">'+[...new Set(s.workouts.flatMap(w=>(w.exercises||[]).map(x=>x.name)))].map(n=>'<option value="'+esc(n)+'">').join('')+'</datalist><div id="exerciseBuilder"></div><div class="app-note-field"><label>Заметка<textarea name="note" rows="3" maxlength="1000">'+esc(old?.note||'')+'</textarea></label>'+journalToolbar()+'</div>'+
       '<div class="body-hint">Записывай каждый подход отдельно. «Запас» — сколько качественных повторений ещё оставалось бы в запасе.</div>'+
       '<div class="row"><button>Сохранить тренировку</button>'+btn('close','Отмена','secondary')+'</div></form>';
@@ -93,6 +94,7 @@
     $('exerciseBuilder').addEventListener('input',e=>{
       const el=e.target,ex=Number(el.dataset.ex),set=Number(el.dataset.set),field=el.dataset.builder;
       if(field==='name')draft[ex].name=el.value;
+      if(field==='target'&&draft[ex])draft[ex].targetWeight=el.value===''?'':Number(el.value);
       if(['weight','reps','rir'].includes(field)&&draft[ex]?.sets[set])draft[ex].sets[set][field]=el.value===''?'':Number(el.value);
     });
     $('exerciseBuilder').addEventListener('change',e=>{
@@ -110,16 +112,17 @@
     });
     $('workoutForm').onsubmit=e=>{
       e.preventDefault();
-      const exercises=draft.map(ex=>({name:String(ex.name||'').trim().slice(0,70),sets:(ex.sets||[]).map(st=>({weight:Number(st.weight),reps:Number(st.reps),rir:Number(st.rir??2)}))}));
+      const exercises=draft.map(ex=>({name:String(ex.name||'').trim().slice(0,70),targetWeight:ex.targetWeight===''||ex.targetWeight===undefined?null:Number(ex.targetWeight),sets:(ex.sets||[]).map(st=>({weight:Number(st.weight),reps:Number(st.reps),rir:Number(st.rir??2)}))}));
       if(!exercises.length||exercises.some(ex=>!ex.name||!ex.sets.length||ex.sets.some(st=>!Number.isFinite(st.weight)||st.weight<0||!Number.isInteger(st.reps)||st.reps<1||st.reps>100||!Number.isInteger(st.rir)||st.rir<0||st.rir>5))){
         $('status').textContent='Проверь названия упражнений, вес, повторы и запас 0–5.';return;
       }
-      const d=Object.fromEntries(new FormData(e.target)),item={date:d.date,exercises,note:d.note||''};
+      const d=Object.fromEntries(new FormData(e.target)),item={date:d.date,time:d.time||'',exercises,note:d.note||''};
       if(index>=0)s.workouts[index]=item;else s.workouts.push(item);
       save();$('modal').close();render();
     };
     $('modal').showModal();
   }
+  window.startWorkoutFromProgram=function(program){const mapped=(program.exercises||[]).map(ex=>({name:ex.name||'',targetWeight:ex.targetWeight??'',sets:[{weight:'',reps:8,rir:2}]}));openWorkout(-1,{date:today(),time:new Date().toTimeString().slice(0,5),exercises:mapped.length?mapped:[{name:'',targetWeight:'',sets:[{weight:'',reps:8,rir:2}]}],note:(program.title||'')+'\\n'+(program.note||'')});};
   hooks.push(function(){if(page==='fitness')renderWorkout();});
   document.addEventListener('click',function(e){
     const b=e.target.closest('button');if(!b)return;
