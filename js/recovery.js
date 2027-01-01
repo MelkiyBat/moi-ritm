@@ -52,7 +52,7 @@
     $('modal').dataset.recoveryDate=old?old.date:'';
     $('modal').showModal();
   }
-  hooks.push(function(){if(page==='body')renderRecovery();});
+  hooks.push(function(){if(page==='reminders')renderRecovery();});
   document.addEventListener('click',function(e){
     const b=e.target.closest('button');if(!b)return;const a=b.dataset.act;
     if(a==='recoveryAdd'){e.preventDefault();e.stopImmediatePropagation();openCheck();return;}
