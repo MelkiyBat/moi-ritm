@@ -28,14 +28,14 @@
   window.recommend=recommendation;
   function workoutHistory(){
     const a=s.workouts.map((w,i)=>({...w,_i:i})).sort((x,y)=>y.date.localeCompare(x.date));
-    let html=a.map(w=>'<div class="card"><div class="row"><b>'+esc(w.date)+'</b><span class="pill">'+(w.exercises||[]).length+' упражн.</span></div>'+
+    let html=a.map(w=>'<div class="card workout-card"><div class="workout-heading"><b>'+esc(w.date)+'</b><span class="pill">'+(w.exercises||[]).length+' упражн.</span></div><div class="record-actions"><button type="button" class="record-icon" data-act="workoutEdit" data-i="'+w._i+'" aria-label="Изменить тренировку" title="Изменить">✎</button><button type="button" class="record-icon delete" data-act="workoutDelete" data-i="'+w._i+'" aria-label="Удалить тренировку" title="Удалить">×</button></div>'+
       (w.exercises||[]).map(ex=>{
         const rec=recommendation(ex.name);
         return '<div class="entry"><b>'+esc(ex.name)+'</b><br><small>'+
           (ex.sets||[]).map((st,i)=>(i+1)+') '+fmt(st.weight)+' кг × '+st.reps+' · запас '+st.rir).join(' &nbsp; ')+'</small>'+
           '<p class="muted">Следующий ориентир: '+(rec.weight===null?'подобрать стартовый вес':fmt(rec.weight)+' кг')+' — '+esc(rec.text)+'</p></div>';
       }).join('')+(w.note?'<small>'+esc(w.note)+'</small>':'')+
-      '<div class="row">'+'<button class="secondary" data-act="workoutEdit" data-i="'+w._i+'">Изменить</button><button class="danger" data-act="workoutDelete" data-i="'+w._i+'">Удалить</button>'+'</div></div>').join('');
+      '</div>').join('');
     const legacy=s.fitness.length?'<div class="card"><h3>Старые записи занятий</h3>'+s.fitness.slice().reverse().map(x=>'<div class="entry">'+esc(x.date)+' · '+esc(x.minutes)+' мин'+(x.note?' · '+esc(x.note):'')+'</div>').join('')+'</div>':'';
     return (html||'<p class="muted">Пока нет силовых тренировок.</p>')+legacy;
   }
@@ -45,7 +45,7 @@
       '<div class="card hero"><div class="eyebrow">ТВОЯ СИСТЕМА ПРОГРЕССА</div><h2>Становись сильнее постепенно</h2><p>Записывай рабочие подходы — приложение сравнит их с прошлым результатом.</p><div class="hero-actions"><button data-act="workoutAdd">＋ Записать тренировку</button>'+(count?'<button data-act="workoutRepeat">↻ Повторить прошлую</button> ':'')+'<button data-act="rest">⏱ Отдых 90 с</button></div></div>'+
       '<div class="grid"><div class="body-metric"><small>Тренировок</small><div class="value">'+count+'</div></div><div class="body-metric"><small>Упражнений записано</small><div class="value">'+exercises+'</div></div></div>'+
       '<div class="section"><h2>История и рекомендации</h2>'+workoutHistory()+'</div>'+
-      '<div class="card"><div class="row"><h3>Мои программы</h3>'+btn('program','＋ Создать','secondary')+'</div>'+(s.programs.map((p,i)=>'<div class="entry"><b>'+esc(p.title)+'</b><p>'+esc(p.note)+'</p>'+btn('startF'+i,'Начать','secondary')+' <button class="secondary" data-act="edit" data-kind="programs" data-i="'+i+'">Изменить</button></div>').join('')||'<p class="muted">Пока нет программ.</p>')+'</div>'+
+      '<div class="card"><div class="row"><h3>Мои программы</h3>'+btn('program','＋ Создать','secondary')+'</div>'+(s.programs.map((p,i)=>'<div class="entry record-entry"><div class="record-actions"><button type="button" class="record-icon" data-act="edit" data-kind="programs" data-i="'+i+'" aria-label="Изменить программу" title="Изменить">✎</button><button type="button" class="record-icon delete" data-act="deleteRecord" data-kind="programs" data-i="'+i+'" aria-label="Удалить программу" title="Удалить">×</button></div><div class="record-content"><b>'+esc(p.title)+'</b><p>'+esc(p.note)+'</p>'+btn('startF'+i,'Начать','secondary')+'</div></div>').join('')||'<p class="muted">Пока нет программ.</p>')+'</div>'+
       '<div class="body-hint">Рабочий вес повышаем только при уверенном выполнении подходов. Запас повторений — субъективная оценка: сколько качественных повторов ещё мог бы сделать.</div>';
   }
   function parseExercises(raw){

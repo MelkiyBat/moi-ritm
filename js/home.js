@@ -9,7 +9,7 @@
     if(page==='home'){
       const c=s.recoveryChecks.find(x=>x.date===today()),w=[...s.workouts].sort((a,b)=>a.date.localeCompare(b.date)).at(-1);
       
-      const html='<div class="card today-card"><h2>Сегодня</h2><div class="metric-line">Самочувствие <b>'+(c?'энергия '+c.energy+'/5':'не отмечено')+'</b></div><div class="metric-line">Последняя тренировка <b>'+(w?w.date.split('-').reverse().join('.'):'ещё не было')+'</b></div><p><button data-act="recoveryAdd">'+(c?'Изменить отметку':'Отметить день')+'</button></p>'+'</div>';
+      const html='<div class="card today-card">'+(c?'<div class="record-actions"><button type="button" class="record-icon" data-act="recoveryAdd" aria-label="Изменить отметку" title="Изменить">✎</button></div>':'')+'<h2>Сегодня</h2><div class="metric-line">Самочувствие <b>'+(c?'энергия '+c.energy+'/5':'не отмечено')+'</b></div><div class="metric-line">Последняя тренировка <b>'+(w?w.date.split('-').reverse().join('.'):'ещё не было')+'</b></div>'+(c?'':'<p><button data-act="recoveryAdd">Отметить день</button></p>')+'</div>';
       const h1=$('view').querySelector('h1');h1?h1.insertAdjacentHTML('afterend',html):$('view').insertAdjacentHTML('afterbegin',html);
     }});
   let timer;
