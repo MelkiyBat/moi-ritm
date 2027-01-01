@@ -22,7 +22,7 @@
   function openCalendarNote(date,index=-1){
     const old=index>=0?s.calendarNotes[index]:null;
     const x=old||{date,title:'',note:''};
-    $('modal').innerHTML='<div class="row"><h2>'+(old?'Изменить напоминание':'Новое напоминание')+'</h2>'+btn('close','×','secondary')+'</div>'+
+    $('modal').innerHTML='<div class="row modal-heading"><h2>'+(old?'Изменить напоминание':'Новое напоминание')+'</h2><button type="button" class="app-info-button" data-info-toggle aria-label="Информация">i</button>'+btn('close','×','secondary')+'</div><div class="app-info-panel" hidden>Выбери дату, укажи само событие и добавь детали. Переносы строк и форматирование сохраняются.</div>'+
       '<form id="calendarNoteForm"><label>Дата<input name="date" type="date" value="'+esc(x.date)+'" required></label>'+
       '<label>Что нужно сделать?<input name="title" maxlength="90" value="'+esc(x.title||'')+'" placeholder="Например, сходить к врачу" required></label>'+
       '<div class="app-note-field"><label>Подробности<textarea name="note" rows="3" maxlength="1000" placeholder="Адрес, время, что взять с собой…">'+esc(x.note||'')+'</textarea></label>'+journalToolbar()+'</div>'+
