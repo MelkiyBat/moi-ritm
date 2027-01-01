@@ -548,3 +548,51 @@ input[type="number"]{font-variant-numeric:tabular-nums}
 .recovery-history{max-height:min(44vh,360px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .calendar-note-list{max-height:min(44vh,360px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #view .finance-actions+ .card .app-scroll-region{max-height:min(38vh,300px)}
+
+
+/* МОЙ РИТМ — согласованная система форм, заметок и компактных историй */
+.header-icon-button[data-act="settings"]{width:42px;height:42px;display:grid;place-items:center;border-radius:15px;background:var(--card);border:1px solid var(--line);color:var(--green);box-shadow:0 3px 12px #203b3010}
+.header-icon-button[data-act="settings"] svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#modal{width:min(94vw,560px);max-width:560px;max-height:min(88dvh,820px);padding:20px;border:1px solid var(--line);border-radius:24px;background:var(--card);color:var(--ink);box-shadow:0 24px 80px #172b2440;overflow:auto}
+#modal::backdrop{background:#15241f70;backdrop-filter:blur(4px)}
+#modal form{gap:15px}
+#modal form label{display:grid;gap:7px;font-size:13px;font-weight:650;color:var(--ink);min-width:0}
+#modal input:not([type=checkbox]),#modal textarea,#modal select,#view input:not([type=checkbox]),#view textarea,#view select{width:100%;min-width:0;border:1px solid var(--line);border-radius:13px;background:var(--bg);color:var(--ink);padding:12px 13px;font:inherit}
+#modal input:focus,#modal textarea:focus,#modal select:focus,#view input:focus,#view textarea:focus,#view select:focus{border-color:var(--green);box-shadow:0 0 0 3px #315c4d18}
+#modal textarea{min-height:120px;line-height:1.6;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere}
+#modal form>.row:last-child{display:flex;gap:9px;position:sticky;bottom:-20px;z-index:5;background:var(--card);padding:14px 0 max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line);margin-top:5px}
+#modal form>.row:last-child button{flex:1;min-width:0}
+#modal .row:first-child{position:sticky;top:-20px;z-index:6;background:var(--card);padding:4px 0 12px}
+#modal .row:first-child h2{flex:1;min-width:0}
+#modal .app-note-field{display:grid;gap:8px}
+#modal .app-note-field textarea{min-height:150px}
+#view .journal-entry .journal-preview,#view .record-content .app-rich-text{max-height:190px;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;white-space:normal;padding:9px 11px;border-radius:12px;background:var(--bg)}
+#view .journal-entry .journal-preview p,#view .record-content .app-rich-text p{white-space:pre-wrap}
+#view .journal-tools,.workout-datetime{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}
+#view .practice-history{max-height:min(44vh,360px);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#view .practice-history .record-entry{padding:12px 48px 12px 12px;position:relative}
+#view .practice-history .record-actions{top:8px;right:8px}
+#view .finance-actions{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:9px}
+#view .finance-actions button{min-height:54px;white-space:normal;line-height:1.25;border-radius:14px;font-weight:650}
+#view .finance-actions button:first-child{background:var(--green);color:white}
+#view .finance-actions button:nth-child(2){background:var(--soft);color:var(--ink)}
+#view .finance-actions button:nth-child(3){background:var(--orange);color:var(--ink)}
+#view .app-scroll-region{max-height:min(42vh,340px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-right:4px}
+#view .body-history-scroll,#view .recovery-history,#view .calendar-note-list{max-height:min(44vh,360px)}
+#view .today-card{padding:12px 14px;min-height:0}
+#view .today-card h2{margin:0;padding-right:42px}
+#view .today-card .record-actions{position:absolute;top:8px;right:9px}
+#view .today-card .record-icon{width:32px;height:32px}
+.setting-group{border:1px solid var(--line);border-radius:17px;background:var(--card);margin:10px 0;overflow:hidden}
+.setting-group>summary{padding:16px 17px;font-weight:700;list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.setting-group>summary:after{content:"⌄";color:var(--muted);font-size:18px}
+.setting-group[open]>summary{border-bottom:1px solid var(--line);background:var(--bg)}
+.setting-content{padding:15px;display:grid;gap:12px}
+.setting-description{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+.setting-switch-row{margin:0;min-height:76px;padding:14px 15px;gap:16px;align-items:center;box-sizing:border-box}
+.setting-switch-row>span:first-child{line-height:1.35;overflow-wrap:anywhere}
+.setting-switch-row small{display:block;max-width:34ch;white-space:normal;line-height:1.4;margin-top:3px}
+.setting-switch-row .switch-ui{flex:0 0 48px}
+.target-weight-field{max-width:240px}
+.workout-datetime label{min-width:0}
+@media(max-width:390px){#modal{width:calc(100vw - 20px);padding:16px;border-radius:20px}#view .finance-actions{grid-template-columns:1fr 1fr}#view .finance-actions button:last-child{grid-column:1/-1}.setting-switch-row{padding:12px;gap:10px}.setting-switch-row small{max-width:26ch}}
