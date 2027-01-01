@@ -544,3 +544,7 @@ input[type="number"]{font-variant-numeric:tabular-nums}
 .finance-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
 .finance-actions button{min-width:0;width:100%;padding:10px 6px}
 @media(max-width:390px){.setting-switch-row{gap:10px;padding:12px}.finance-actions{gap:6px}.finance-actions button{font-size:12px;padding:9px 4px}}
+
+.recovery-history{max-height:min(44vh,360px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.calendar-note-list{max-height:min(44vh,360px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#view .finance-actions+ .card .app-scroll-region{max-height:min(38vh,300px)}
