@@ -34,17 +34,17 @@
         return '<div class="entry"><b>'+esc(ex.name)+'</b><br><small>'+
           (ex.sets||[]).map((st,i)=>(i+1)+') '+fmt(st.weight)+' кг × '+st.reps+' · запас '+st.rir).join(' &nbsp; ')+'</small>'+
           '<p class="muted">Следующий ориентир: '+(rec.weight===null?'подобрать стартовый вес':fmt(rec.weight)+' кг')+' — '+esc(rec.text)+'</p></div>';
-      }).join('')+(w.note?'<small>'+esc(w.note)+'</small>':'')+
+      }).join('')+(w.note?'<div class="app-rich-text workout-note">'+formatJournalText(w.note)+'</div>':'')+
       '</div>').join('');
     const legacy=s.fitness.length?'<div class="card"><h3>Старые записи занятий</h3>'+s.fitness.slice().reverse().map(x=>'<div class="entry">'+esc(x.date)+' · '+esc(x.minutes)+' мин'+(x.note?' · '+esc(x.note):'')+'</div>').join('')+'</div>':'';
     return (html||'<p class="muted">Пока нет силовых тренировок.</p>')+legacy;
   }
   function renderWorkout(){
     const count=s.workouts.length, exercises=s.workouts.reduce((n,w)=>n+(w.exercises||[]).length,0);
-    $('view').innerHTML='<div class="dash-date">СИЛА И ПРОГРЕСС</div><h1>Тренировки</h1>'+
+    $('view').innerHTML='<h1>Тренировки</h1>'+
       '<div class="card hero"><div class="eyebrow">ТВОЯ СИСТЕМА ПРОГРЕССА</div><h2>Становись сильнее постепенно</h2><p>Записывай рабочие подходы — приложение сравнит их с прошлым результатом.</p><div class="hero-actions"><button data-act="workoutAdd">＋ Записать тренировку</button>'+(count?'<button data-act="workoutRepeat">↻ Повторить прошлую</button> ':'')+'<button data-act="rest">⏱ Отдых 90 с</button></div></div>'+
       '<div class="grid"><div class="body-metric"><small>Тренировок</small><div class="value">'+count+'</div></div><div class="body-metric"><small>Упражнений записано</small><div class="value">'+exercises+'</div></div></div>'+
-      '<div class="section"><h2>История и рекомендации</h2>'+workoutHistory()+'</div>'+
+      '<div class="section"><h2>История и рекомендации</h2><div class="app-scroll-region workout-history-scroll">'+workoutHistory()+'</div></div>'+
       '<div class="card"><div class="row"><h3>Мои программы</h3>'+btn('program','＋ Создать','secondary')+'</div>'+(s.programs.map((p,i)=>'<div class="entry record-entry"><div class="record-actions"><button type="button" class="record-icon" data-act="edit" data-kind="programs" data-i="'+i+'" aria-label="Изменить программу" title="Изменить">✎</button><button type="button" class="record-icon delete" data-act="deleteRecord" data-kind="programs" data-i="'+i+'" aria-label="Удалить программу" title="Удалить">×</button></div><div class="record-content"><b>'+esc(p.title)+'</b><p>'+esc(p.note)+'</p>'+btn('startF'+i,'Начать','secondary')+'</div></div>').join('')||'<p class="muted">Пока нет программ.</p>')+'</div>'+
       '<div class="body-hint">Рабочий вес повышаем только при уверенном выполнении подходов. Запас повторений — субъективная оценка: сколько качественных повторов ещё мог бы сделать.</div>';
   }
@@ -86,7 +86,7 @@
     };
     $('modal').innerHTML='<div class="row"><h2>'+(old?'Изменить тренировку':'Новая тренировка')+'</h2>'+btn('close','×','secondary')+'</div>'+
       '<form id="workoutForm"><label>Дата<input name="date" type="date" value="'+esc(old?.date||today())+'" required></label>'+
-      '<datalist id="exNames">'+[...new Set(s.workouts.flatMap(w=>(w.exercises||[]).map(x=>x.name)))].map(n=>'<option value="'+esc(n)+'">').join('')+'</datalist><div id="exerciseBuilder"></div><label>Заметка<textarea name="note" rows="2" maxlength="300">'+esc(old?.note||'')+'</textarea></label>'+
+      '<datalist id="exNames">'+[...new Set(s.workouts.flatMap(w=>(w.exercises||[]).map(x=>x.name)))].map(n=>'<option value="'+esc(n)+'">').join('')+'</datalist><div id="exerciseBuilder"></div><div class="app-note-field"><label>Заметка<textarea name="note" rows="3" maxlength="1000">'+esc(old?.note||'')+'</textarea></label>'+journalToolbar()+'</div>'+
       '<div class="body-hint">Записывай каждый подход отдельно. «Запас» — сколько качественных повторений ещё оставалось бы в запасе.</div>'+
       '<div class="row"><button>Сохранить тренировку</button>'+btn('close','Отмена','secondary')+'</div></form>';
     renderBuilder();
