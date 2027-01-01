@@ -19,6 +19,15 @@
   enhanceControls();
   const observer=new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches?.('input'))enhanceControls(n.parentNode);enhanceControls(n);}})));
   observer.observe(document.body,{childList:true,subtree:true});
+  // Select the current numeric value on focus so the next input replaces it.
+  document.addEventListener('focusin',e=>{
+    const input=e.target;
+    if(!(input instanceof HTMLInputElement)||input.type!=='number'||input.disabled||input.readOnly)return;
+    window.setTimeout(()=>{
+      if(document.activeElement!==input)return;
+      try{input.select()}catch(_){}
+    },0);
+  },true);
   document.addEventListener('click',e=>{
     const selectButton=e.target.closest('button[data-control="select-step"]');
     if(selectButton){const select=selectButton.parentElement.querySelector('select');if(!select)return;const next=Math.max(0,Math.min(select.options.length-1,select.selectedIndex+Number(selectButton.dataset.delta)));if(next!==select.selectedIndex){select.selectedIndex=next;select.dispatchEvent(new Event('change',{bubbles:true}));}return;}
