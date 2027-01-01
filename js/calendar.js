@@ -88,7 +88,7 @@
       section.innerHTML='<div class="card"><div class="row"><div><h2>Календарь активности</h2><small>Смены, тренировки, йога и личные отметки — в одном месте.</small></div>'+btn('calendar','Открыть','secondary')+'</div></div>';
       $('view').appendChild(section);
     }else if(page==='calendar')renderCalendar();
-    renderReminders();});
+  });
   document.addEventListener('click',function(e){
     const b=e.target.closest('button');if(!b)return;
     const a=b.dataset.act;
