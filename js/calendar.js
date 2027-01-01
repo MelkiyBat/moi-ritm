@@ -77,7 +77,7 @@
       '<div class="calendar-grid">'+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>'<div class="calendar-weekday">'+x+'</div>').join('')+cells.join('')+'</div>'+
       '<small class="muted">Точки отмечают дни, в которые есть записи в приложении.</small></div>'+
       '<div class="card"><h2>'+dateLabel(selectedDate)+'</h2>'+detail+'</div>'+
-      '<div class="card"><div class="row"><h2>Мои напоминания</h2>'+btn('calendarNoteAdd','＋ Добавить','secondary')+'</div>'+noteList+'</div>';
+      '<div class="card"><div class="row"><h2>Мои напоминания</h2>'+btn('calendarNoteAdd','＋ Добавить','secondary')+'</div><div class="app-scroll-region calendar-note-list">'+noteList+'</div></div>';
     const changeCalendarPeriod=()=>{const y=Number($('calendarYearSelect').value),m=Number($('calendarMonthSelect').value),max=new Date(y,m,0,12).getDate(),day=Math.min(Number(selectedDate.slice(-2)),max);calendarMonth=y+'-'+String(m).padStart(2,'0');selectedDate=calendarMonth+'-'+String(day).padStart(2,'0');renderCalendar();};
     $('calendarMonthSelect').onchange=changeCalendarPeriod;$('calendarYearSelect').onchange=changeCalendarPeriod;
   }
