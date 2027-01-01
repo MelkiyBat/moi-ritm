@@ -22,10 +22,10 @@
   function openCalendarNote(date,index=-1){
     const old=index>=0?s.calendarNotes[index]:null;
     const x=old||{date,title:'',note:''};
-    $('modal').innerHTML='<div class="row"><h2>'+(old?'Изменить напоминание':'Новое напоминание')+'</h2>'+btn('close','×','secondary')+'</div>'+
+    $('modal').innerHTML='<div class="row modal-heading"><h2>'+(old?'Изменить напоминание':'Новое напоминание')+'</h2><button type="button" class="app-info-button" data-info-toggle aria-label="Информация">i</button>'+btn('close','×','secondary')+'</div><div class="app-info-panel" hidden>Выбери дату, укажи само событие и добавь детали. Переносы строк и форматирование сохраняются.</div>'+
       '<form id="calendarNoteForm"><label>Дата<input name="date" type="date" value="'+esc(x.date)+'" required></label>'+
       '<label>Что нужно сделать?<input name="title" maxlength="90" value="'+esc(x.title||'')+'" placeholder="Например, сходить к врачу" required></label>'+
-      '<label>Подробности<textarea name="note" rows="3" maxlength="500" placeholder="Адрес, время, что взять с собой…">'+esc(x.note||'')+'</textarea></label>'+
+      '<div class="app-note-field"><label>Подробности<textarea name="note" rows="3" maxlength="1000" placeholder="Адрес, время, что взять с собой…">'+esc(x.note||'')+'</textarea></label>'+journalToolbar()+'</div>'+
       '<div class="body-hint">Приложение напомнит за 3 дня, за 1 день и в выбранную дату.</div>'+
       '<div class="row"><button>Сохранить</button>'+btn('close','Отмена','secondary')+(old?btn('calendarNoteDelete','Удалить','danger'):'')+'</div></form>';
     $('calendarNoteForm').onsubmit=e=>{
@@ -71,13 +71,13 @@
     const events=dayEvents(selectedDate);
     const notes=calendarNotesFor(selectedDate);
     const detail=events.length?events.map(x=>'<div class="calendar-event">'+esc(x)+'</div>').join(''):'<p class="muted">На эту дату записей нет.</p>';
-    const noteList=notes.length?notes.map(x=>'<div class="calendar-note"><div><b>'+esc(x.title)+'</b>'+(x.note?'<p>'+esc(x.note)+'</p>':'')+'</div><div class="calendar-note-actions"><button class="secondary" data-act="calendarNoteEdit" data-i="'+x._i+'">Изменить</button><button class="danger" data-act="calendarNoteDelete" data-i="'+x._i+'">Удалить</button></div></div>').join(''):'<p class="muted">Пока нет напоминаний на эту дату.</p>';
+    const noteList=notes.length?notes.map(x=>'<div class="calendar-note"><div><b>'+esc(x.title)+'</b>'+(x.note?'<div class="app-rich-text">'+formatJournalText(x.note)+'</div>':'')+'</div><div class="calendar-note-actions"><button type="button" data-act="calendarNoteEdit" data-i="'+x._i+'" aria-label="Изменить напоминание" title="Изменить">✎</button><button type="button" data-act="calendarNoteDelete" data-i="'+x._i+'" aria-label="Удалить напоминание" title="Удалить">×</button></div></div>').join(''):'<p class="muted">Пока нет напоминаний на эту дату.</p>';
     $('view').innerHTML='<div class="row"><h1>Календарь</h1>'+btn('home','← Главная','secondary')+'</div>'+
       '<div class="card"><div class="calendar-toolbar"><button class="secondary calendar-arrow" data-act="calendarPrev" aria-label="Предыдущий месяц">‹</button><label class="calendar-select-label">Месяц<select id="calendarMonthSelect">'+['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'].map((n,i)=>'<option value="'+(i+1)+'" '+(monthNum===i+1?'selected':'')+'>'+n+'</option>').join('')+'</select></label><label class="calendar-select-label year">Год<select id="calendarYearSelect">'+Array.from(new Set([new Date().getFullYear()-8,...Array.from({length:17},(_,i)=>new Date().getFullYear()-8+i),new Date().getFullYear()+8])).sort((a,b)=>a-b).map(y=>'<option value="'+y+'" '+(year===y?'selected':'')+'>'+y+'</option>').join('')+'</select></label><button class="secondary calendar-arrow" data-act="calendarNext" aria-label="Следующий месяц">›</button><button class="calendar-today secondary" data-act="calendarToday">Сегодня</button></div><b>Активность по дням</b>'+
       '<div class="calendar-grid">'+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>'<div class="calendar-weekday">'+x+'</div>').join('')+cells.join('')+'</div>'+
       '<small class="muted">Точки отмечают дни, в которые есть записи в приложении.</small></div>'+
       '<div class="card"><h2>'+dateLabel(selectedDate)+'</h2>'+detail+'</div>'+
-      '<div class="card"><div class="row"><h2>Мои напоминания</h2>'+btn('calendarNoteAdd','＋ Добавить','secondary')+'</div>'+noteList+'</div>';
+      '<div class="card"><div class="row"><h2>Мои напоминания</h2>'+btn('calendarNoteAdd','＋ Добавить','secondary')+'</div><div class="app-scroll-region calendar-note-list">'+noteList+'</div></div>';
     const changeCalendarPeriod=()=>{const y=Number($('calendarYearSelect').value),m=Number($('calendarMonthSelect').value),max=new Date(y,m,0,12).getDate(),day=Math.min(Number(selectedDate.slice(-2)),max);calendarMonth=y+'-'+String(m).padStart(2,'0');selectedDate=calendarMonth+'-'+String(day).padStart(2,'0');renderCalendar();};
     $('calendarMonthSelect').onchange=changeCalendarPeriod;$('calendarYearSelect').onchange=changeCalendarPeriod;
   }
@@ -88,7 +88,7 @@
       section.innerHTML='<div class="card"><div class="row"><div><h2>Календарь активности</h2><small>Смены, тренировки, йога и личные отметки — в одном месте.</small></div>'+btn('calendar','Открыть','secondary')+'</div></div>';
       $('view').appendChild(section);
     }else if(page==='calendar')renderCalendar();
-    renderReminders();});
+  });
   document.addEventListener('click',function(e){
     const b=e.target.closest('button');if(!b)return;
     const a=b.dataset.act;

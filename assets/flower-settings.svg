@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+<defs><mask id="flower-cut"><rect width="96" height="96" fill="#fff"/><circle cx="48" cy="48" r="7" fill="#000"/></mask></defs>
+<g fill="#203b33" mask="url(#flower-cut)">
+<ellipse cx="48" cy="19" rx="15.5" ry="24" transform="rotate(-8 48 48)"/>
+<ellipse cx="48" cy="19" rx="15.5" ry="24" transform="rotate(52 48 48)"/>
+<ellipse cx="48" cy="19" rx="15.5" ry="24" transform="rotate(112 48 48)"/>
+<ellipse cx="48" cy="19" rx="15.5" ry="24" transform="rotate(172 48 48)"/>
+<ellipse cx="48" cy="19" rx="15.5" ry="24" transform="rotate(232 48 48)"/>
+<ellipse cx="48" cy="19" rx="15.5" ry="24" transform="rotate(292 48 48)"/>
+</g></svg>

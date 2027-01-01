@@ -27,9 +27,9 @@
     let last='';try{last=localStorage.getItem('moi-ritm-last-backup')||''}catch(e){}
     const group=(title,body,open)=>'<details class="setting-group"'+(open?' open':'')+'><summary>'+title+'</summary><div class="setting-content">'+body+'</div></details>';
     $('modal').innerHTML='<div class="row"><h2>Настройки</h2>'+B('backupClose','×')+'</div>'+
-      group('Оформление','<p>Шесть тем на выбор.</p>'+B('themeToggle','Выбрать тему'))+
-      group('Работа и тело','<label>Ставка за час, ₽<input id="rate" type="number" data-step="10" min="0" value="'+esc(s.rate)+'"></label>'+B('rate','Сохранить ставку')+' '+B('bodyProfile','Рост и цель'))+
-      group('Напоминания',B('calendarEnableNotifications','Разрешить уведомления'))+
+      group('Оформление','<p class="setting-description">Подстрой внешний вид приложения под себя.</p>'+B('themeToggle','Сменить тему'))+
+      group('Работа и тело','<div class="settings-fields"><label>Ставка за час, ₽<input id="rate" type="number" data-step="10" min="0" value="'+esc(s.rate)+'"></label>'+B('rate','Сохранить ставку')+' '+B('bodyProfile','Рост и цель')+'</div>')+
+      group('Напоминания','<label class="setting-switch-row"><span><b>Разрешить уведомления</b><small>Разрешить браузеру отправлять системные уведомления, если они поддерживаются.</small></span><input id="notificationToggle" type="checkbox" '+(localStorage.getItem('moi-ritm-notifications')==='true'?'checked':'')+'><span class="switch-ui" aria-hidden="true"></span></label><p class="setting-description">Отметки и напоминания внутри приложения доступны независимо от этого разрешения.</p>')+
       group('Облако',(i.on?'<p id="cloudState">'+esc(i.state)+'</p>'+B('cloudSync','Синхронизировать','')+' '+B('cloudPush','Оставить данные этого устройства')+' '+B('cloudPull','Взять данные из облака')+' '+B('cloudOff','Отключить'):'<label>Ключ синхронизации<input id="cloudKey" type="password" autocomplete="off"></label>'+B('cloudOn','Подключить','')+'<p id="cloudState" class="muted">Тот же ключ, что задан в Cloudflare.</p>'),i.state.includes('различаются'))+
       group('Резервная копия','<p class="muted">Последняя копия: '+(last?last.split('-').reverse().join('.'):'ещё не было')+'</p>'+B('backupExport','↓ Скачать копию','')+'<label>Восстановить из файла<input id="backupFile" type="file" accept=".json,application/json"></label><div id="backupPreview" class="muted">Файл ещё не выбран.</div><button type="button" class="secondary" data-act="backupRestore" disabled>Восстановить</button>');
     $('backupFile').onchange=async e=>{
@@ -70,6 +70,15 @@
       $('status').textContent='Данные восстановлены. Проверь разделы приложения.';
     }catch(err){$('status').textContent='Не удалось сохранить данные: возможно, не хватает места в памяти браузера. Текущие записи не заменены.';}
   }
+  $('modal').addEventListener('change',async function(e){
+    if(e.target.id!=='notificationToggle')return;
+    const toggle=e.target;
+    if(!toggle.checked){localStorage.setItem('moi-ritm-notifications','false');return;}
+    if(!('Notification' in window)){toggle.checked=false;$('status').textContent='Этот браузер не поддерживает уведомления.';return;}
+    const permission=Notification.permission==='granted'?'granted':await Notification.requestPermission();
+    const allowed=permission==='granted';toggle.checked=allowed;localStorage.setItem('moi-ritm-notifications',String(allowed));
+    $('status').textContent=allowed?'Разрешение на уведомления включено.':'Разрешение не предоставлено.';
+  });
   document.addEventListener('click',function(e){
     const b=e.target.closest('button');if(!b)return;const a=b.dataset.act;
     if(a==='settings'){e.preventDefault();e.stopImmediatePropagation();openBackup();return;}
