@@ -33,7 +33,7 @@
   function openCheck(date=''){
     const old=date?s.recoveryChecks.find(x=>x.date===date):latestToday();
     const x=old||{date:dayKey(),sleep:7,nutrition:3,training:'no',energy:3,fatigue:3,note:''};
-    $('modal').innerHTML='<div class="row"><h2>'+(old?'Изменить отметку':'Вечерняя отметка')+'</h2>'+btn('close','×','secondary')+'</div>'+
+    $('modal').innerHTML='<div class="row modal-heading"><h2>'+(old?'Изменить отметку':'Вечерняя отметка')+'</h2><button type="button" class="app-info-button" data-info-toggle aria-label="Информация">i</button>'+btn('close','×','secondary')+'</div><div class="app-info-panel" hidden>Коротко оцени сон, питание, тренировку, энергию и усталость. Записи помогают отслеживать личную динамику.</div>'+
       '<form id="recoveryForm"><label>Дата<input name="date" type="date" value="'+esc(x.date)+'" required></label>'+
       '<label>Сколько часов спал?<input name="sleep" type="number" min="0" max="16" step="0.5" value="'+esc(x.sleep)+'" required></label>'+
       '<label>Питание за день<select name="nutrition">'+[1,2,3,4,5].map(n=>'<option value="'+n+'" '+(Number(x.nutrition)===n?'selected':'')+'>'+n+' — '+(['','Очень плохо','Слабо','Нормально','Хорошо','Отлично'][n])+'</option>').join('')+'</select></label>'+
