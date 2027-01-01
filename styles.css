@@ -521,3 +521,13 @@ input[type="number"]{font-variant-numeric:tabular-nums}
 #view .reminder-center-row p{margin:6px 0 0}
 .reminders-shortcut{background:var(--soft);color:var(--green)}
 @media(max-width:390px){#modal{padding:17px 14px max(16px,env(safe-area-inset-bottom))}#modal form>.row:last-child{gap:7px}}
+
+.workout-history-scroll{max-height:min(58vh,520px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:grid;gap:8px;padding:2px 3px 4px 0}
+.workout-history-scroll>.card{margin:0}
+.workout-note{margin-top:8px;padding:9px 11px;border-radius:12px;background:var(--soft);font-size:13px}
+.body-history-scroll{max-height:min(45vh,380px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#view .calendar-reminders .card{max-height:58vh;overflow:auto;overscroll-behavior:contain}
+#view .record-content .app-rich-text{margin-top:5px}
+#view .record-content .app-rich-text p{margin:0 0 6px}
+#view .record-content .app-rich-text p:last-child{margin-bottom:0}
+@media(max-width:390px){.workout-history-scroll{max-height:52vh}.workout-note{padding:8px}.app-note-field textarea{min-height:130px}}
