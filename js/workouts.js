@@ -44,7 +44,7 @@
     $('view').innerHTML='<h1>Тренировки</h1>'+
       '<div class="card hero"><div class="eyebrow">ТВОЯ СИСТЕМА ПРОГРЕССА</div><h2>Становись сильнее постепенно</h2><p>Записывай рабочие подходы — приложение сравнит их с прошлым результатом.</p><div class="hero-actions"><button data-act="workoutAdd">＋ Записать тренировку</button>'+(count?'<button data-act="workoutRepeat">↻ Повторить прошлую</button> ':'')+'<button data-act="rest">⏱ Отдых 90 с</button></div></div>'+
       '<div class="grid"><div class="body-metric"><small>Тренировок</small><div class="value">'+count+'</div></div><div class="body-metric"><small>Упражнений записано</small><div class="value">'+exercises+'</div></div></div>'+
-      '<div class="section"><h2>История и рекомендации</h2><div class="app-scroll-region workout-history-scroll">'+workoutHistory()+'</div></div>'+
+      '<div class="section"><div class="row"><h2>История и рекомендации</h2></div><div class="journal-tools"><input id="workoutSearch" type="search" placeholder="Поиск по упражнениям"><input id="workoutDate" type="date" aria-label="Выбрать дату"></div><div class="app-scroll-region workout-history-scroll">'+workoutHistory()+'</div></div>'+
       '<div class="card"><div class="row"><h3>Мои программы</h3>'+btn('program','＋ Создать','secondary')+'</div>'+(s.programs.map((p,i)=>'<div class="entry record-entry"><div class="record-actions"><button type="button" class="record-icon" data-act="edit" data-kind="programs" data-i="'+i+'" aria-label="Изменить программу" title="Изменить">✎</button><button type="button" class="record-icon delete" data-act="deleteRecord" data-kind="programs" data-i="'+i+'" aria-label="Удалить программу" title="Удалить">×</button></div><div class="record-content"><b>'+esc(p.title)+'</b><div class="app-rich-text">'+formatJournalText(p.note)+'</div>'+btn('startF'+i,'Начать','secondary')+'</div></div>').join('')||'<p class="muted">Пока нет программ.</p>')+'</div>'+
       '<div class="body-hint">Рабочий вес повышаем только при уверенном выполнении подходов. Запас повторений — субъективная оценка: сколько качественных повторов ещё мог бы сделать.</div>';
   }
@@ -123,7 +123,7 @@
     $('modal').showModal();
   }
   window.startWorkoutFromProgram=function(program){const mapped=(program.exercises||[]).map(ex=>({name:ex.name||'',targetWeight:ex.targetWeight??'',sets:[{weight:'',reps:8,rir:2}]}));openWorkout(-1,{date:today(),time:new Date().toTimeString().slice(0,5),exercises:mapped.length?mapped:[{name:'',targetWeight:'',sets:[{weight:'',reps:8,rir:2}]}],note:(program.title||'')+'\\n'+(program.note||'')});};
-  hooks.push(function(){if(page==='fitness')renderWorkout();});
+  hooks.push(function(){if(page==='fitness'){renderWorkout();const search=$('workoutSearch'),date=$('workoutDate');const filter=()=>{const q=(search?.value||'').toLocaleLowerCase('ru-RU'),d=date?.value||'';$('view').querySelectorAll('.workout-history-scroll>.card').forEach(el=>{const dateText=d?d.split('-').reverse().join('.'):'';el.hidden=!!(q&&!el.textContent.toLocaleLowerCase('ru-RU').includes(q)||d&&!el.textContent.includes(dateText))})};search?.addEventListener('input',filter);date?.addEventListener('change',filter);}});
   document.addEventListener('click',function(e){
     const b=e.target.closest('button');if(!b)return;
     const a=b.dataset.act;
