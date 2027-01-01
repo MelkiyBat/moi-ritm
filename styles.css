@@ -531,3 +531,16 @@ input[type="number"]{font-variant-numeric:tabular-nums}
 #view .record-content .app-rich-text p{margin:0 0 6px}
 #view .record-content .app-rich-text p:last-child{margin-bottom:0}
 @media(max-width:390px){.workout-history-scroll{max-height:52vh}.workout-note{padding:8px}.app-note-field textarea{min-height:130px}}
+
+.setting-switch-row{display:flex;align-items:center;gap:14px;padding:13px 12px;margin:12px 0 4px;border:1px solid var(--line);border-radius:16px;background:var(--bg);min-height:68px}
+.setting-switch-row>span:first-child{display:grid;gap:3px;flex:1;min-width:0}
+.setting-switch-row small{font-size:12px;line-height:1.35;color:var(--muted)}
+.setting-switch-row input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.switch-ui{width:48px;height:28px;flex:0 0 48px;border-radius:20px;background:var(--line);position:relative;transition:background .18s ease}
+.switch-ui:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0002;transition:transform .18s ease}
+.setting-switch-row input:checked+.switch-ui{background:var(--green)}
+.setting-switch-row input:checked+.switch-ui:after{transform:translateX(20px)}
+.setting-switch-row input:focus-visible+.switch-ui{outline:3px solid var(--green);outline-offset:3px}
+.finance-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.finance-actions button{min-width:0;width:100%;padding:10px 6px}
+@media(max-width:390px){.setting-switch-row{gap:10px;padding:12px}.finance-actions{gap:6px}.finance-actions button{font-size:12px;padding:9px 4px}}
