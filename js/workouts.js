@@ -31,7 +31,7 @@
     let html=a.map(w=>'<div class="card workout-card"><div class="workout-heading"><b>'+esc(w.date)+'</b><span class="pill">'+(w.exercises||[]).length+' упражн.</span></div><div class="record-actions"><button type="button" class="record-icon" data-act="workoutEdit" data-i="'+w._i+'" aria-label="Изменить тренировку" title="Изменить">✎</button><button type="button" class="record-icon delete" data-act="workoutDelete" data-i="'+w._i+'" aria-label="Удалить тренировку" title="Удалить">×</button></div>'+
       (w.exercises||[]).map(ex=>{
         const rec=recommendation(ex.name);
-        return '<div class="entry"><b>'+esc(ex.name)+'</b><br><small>'+
+        return '<div class="entry"><b>'+esc(ex.name)+'</b>'+(ex.targetWeight!==null&&ex.targetWeight!==undefined?'<p class="muted workout-target">План: '+fmt(ex.targetWeight)+' кг · факт указан в подходах</p>':'')+'<br><small>'+
           (ex.sets||[]).map((st,i)=>(i+1)+') '+fmt(st.weight)+' кг × '+st.reps+' · запас '+st.rir).join(' &nbsp; ')+'</small>'+
           '<p class="muted">Следующий ориентир: '+(rec.weight===null?'подобрать стартовый вес':fmt(rec.weight)+' кг')+' — '+esc(rec.text)+'</p></div>';
       }).join('')+(w.note?'<div class="app-rich-text workout-note">'+formatJournalText(w.note)+'</div>':'')+
@@ -85,7 +85,7 @@
         '<button type="button" class="secondary add-set" data-builder="add-set" data-ex="'+i+'">＋ Добавить подход</button></div>').join(''):'<div class="exercise-empty">Пока нет упражнений. Добавь первое, когда будешь готов.</div>')+
       '<button type="button" class="secondary add-exercise" data-builder="add-ex">＋ Добавить упражнение</button>';
     };
-    $('modal').innerHTML='<div class="row"><h2>'+(old?'Изменить тренировку':'Новая тренировка')+'</h2>'+btn('close','×','secondary')+'</div>'+
+    $('modal').innerHTML='<div class="row modal-heading"><h2>'+(old?'Изменить тренировку':'Новая тренировка')+'</h2><button type="button" class="app-info-button" data-info-toggle aria-label="Информация" title="Подсказка">i</button>'+btn('close','×','secondary')+'</div><div class="app-info-panel" hidden>Запиши дату и время. Для каждого упражнения укажи плановый вес, затем внеси фактический вес, повторы и запас по каждому подходу.</div>'+
       '<form id="workoutForm"><div class="workout-datetime"><label>Дата<input name="date" type="date" value="'+esc(old?.date||today())+'" required></label><label>Время<input name="time" type="time" value="'+esc(old?.time||new Date().toTimeString().slice(0,5))+'"></label></div>'+
       '<datalist id="exNames">'+[...new Set(s.workouts.flatMap(w=>(w.exercises||[]).map(x=>x.name)))].map(n=>'<option value="'+esc(n)+'">').join('')+'</datalist><div id="exerciseBuilder"></div><div class="app-note-field"><label>Заметка<textarea name="note" rows="3" maxlength="1000">'+esc(old?.note||'')+'</textarea></label>'+journalToolbar()+'</div>'+
       '<div class="body-hint">Записывай каждый подход отдельно. «Запас» — сколько качественных повторений ещё оставалось бы в запасе.</div>'+
