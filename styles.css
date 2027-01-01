@@ -491,3 +491,33 @@ input[type="number"]{font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){
   .app-info-button,.app-icon-button{transition:none}
 }
+
+
+/* Полная переработка интерфейса — единые редакторы, формы и прокрутка */
+.app-note-field{display:grid;gap:8px;min-width:0}
+.app-note-field>label{margin:0}
+.app-note-field textarea{min-height:150px;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+.app-note-field .journal-format-toolbar{margin:0}
+#modal form{display:grid;gap:13px;min-width:0}
+#modal form>.row:last-child{position:sticky;bottom:calc(-1 * max(20px,env(safe-area-inset-bottom)));z-index:2;background:var(--card);padding:14px 0 max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line);margin-top:8px}
+#modal form>.row:last-child button{flex:1 1 0;min-width:0}
+#modal .row:first-child{position:sticky;top:-20px;z-index:3;background:var(--card);padding:4px 0 10px}
+#modal .row:first-child h2{flex:1;min-width:0}
+#modal{overscroll-behavior:contain}
+#modal textarea{white-space:pre-wrap;overflow-wrap:anywhere}
+.record-content,.journal-preview,.journal-full-text,.calendar-note p,.recovery-row .meta{overflow-wrap:anywhere}
+.record-content p,.journal-preview p{white-space:pre-wrap}
+.app-scroll-region{max-height:min(46vh,390px);overflow-y:auto;overflow-x:hidden}
+.body-history-scroll{padding-right:3px}
+#view .today-card{padding:13px 15px}
+#view .today-card:has(.record-actions){padding-top:13px}
+#view .today-card>.record-actions{position:absolute;top:8px;right:10px}
+#view .today-card h2{padding-right:42px}
+#view .dash-actions{gap:7px}
+#view .dash-actions button{border-radius:16px}
+#view .reminder-center-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+#view .reminder-center-row>div{min-width:0;flex:1}
+#view .reminder-center-row small{display:block;margin-top:3px}
+#view .reminder-center-row p{margin:6px 0 0}
+.reminders-shortcut{background:var(--soft);color:var(--green)}
+@media(max-width:390px){#modal{padding:17px 14px max(16px,env(safe-area-inset-bottom))}#modal form>.row:last-child{gap:7px}}
