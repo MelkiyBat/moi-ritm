@@ -645,3 +645,11 @@ input[type="number"]{font-variant-numeric:tabular-nums}
 .header-icon-button[data-act="settings"] svg{width:25px;height:25px;stroke-width:1.9;filter:drop-shadow(0 1px 0 #fff8)}
 body.dark .header-icon-button[data-act="settings"]{background:linear-gradient(145deg,#594735,#3c3028)!important;color:#f0bd83!important;border-color:#795c42!important}
 @media(max-width:390px){.finance-actions button{min-height:80px!important;font-size:11px!important}.finance-action-icon{width:31px;height:31px}.app-info-panel{font-size:12px}}
+
+/* Settings flower icon — compact, crisp vector at native UI size */
+.header-icon-button[data-act="settings"]{display:grid;place-items:center}
+.header-icon-button[data-act="settings"] .settings-flower-icon{display:block;width:27px;height:27px;object-fit:contain}
+body.dark .header-icon-button[data-act="settings"] .settings-flower-icon{filter:brightness(0) invert(1)}
+.search-calendar-control{width:42px;height:42px;right:3px;top:3px;border-radius:12px}
+.search-calendar-control span{display:grid;place-items:center;width:22px;height:22px}
+.search-calendar-control svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
